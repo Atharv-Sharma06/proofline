@@ -1,0 +1,14 @@
+Case data
+
+The files in cases/ describe changes to Django (https://github.com/django/django)
+and quote the commit messages of those changes and of the commits that fixed
+them. Django is copyright the Django Software Foundation and individual
+contributors, and is distributed under the BSD 3-Clause licence. Mirrors built
+by `hindsight` contain Django's source, including its LICENSE file, unchanged.
+
+Pilot run
+
+runs/pilot/ holds review comments written by automated reviewers about that
+code, and rulings on them. One comment describes a security-relevant problem in
+Django; its text is withheld (see docs/DESIGN.md, "Security findings") and only
+a sha256 of it is kept.

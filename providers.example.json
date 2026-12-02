@@ -1,0 +1,29 @@
+{
+  "visibility": "public",
+  "salt": "replace-with-a-private-random-string",
+  "trials": 3,
+  "providers": [
+    {
+      "name": "proofline",
+      "owner": "your-org-for-proofline",
+      "notes": "Proofline's production reviewer, installed from its public listing on the free plan at default settings. Record the date and the release that was live."
+    },
+    {
+      "name": "provider-b",
+      "owner": "your-org-for-provider-b",
+      "notes": "Installed on all repositories, default settings, free plan. Record the install date."
+    },
+    {
+      "name": "provider-c",
+      "owner": "your-org-for-provider-c",
+      "trigger": "@provider-c review",
+      "notes": "Reviews only when asked; the trigger comment is posted right after the pull request opens."
+    },
+    {
+      "name": "provider-d",
+      "owner": "your-org-for-provider-d",
+      "bots": ["provider-d[bot]"],
+      "notes": "Optional allow-list of author logins, for when more than one bot is unavoidable."
+    }
+  ]
+}
