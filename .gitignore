@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+/work/
+*.egg-info/
+
+# Working files written by `hindsight queue`; rulings live in adjudication.jsonl
+runs/*/queue.jsonl
