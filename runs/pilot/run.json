@@ -1,0 +1,56 @@
+{
+  "tool": "hindsight 0.1.0",
+  "created": "2026-12-01T22:23:47+00:00",
+  "providers": {
+    "oracle": {
+      "kind": "control",
+      "surface": "local process",
+      "trials": 1
+    },
+    "silent": {
+      "kind": "control",
+      "surface": "local process",
+      "trials": 1
+    },
+    "hunk-spam": {
+      "kind": "control",
+      "surface": "local process",
+      "trials": 1,
+      "constructed_label": "noise"
+    },
+    "parrot": {
+      "kind": "control",
+      "surface": "local process",
+      "trials": 1,
+      "constructed_label": "noise"
+    },
+    "ruff": {
+      "kind": "local",
+      "surface": "local process",
+      "trials": 1
+    },
+    "claude-cli-haiku": {
+      "kind": "local",
+      "surface": "local process",
+      "trials": 2
+    },
+    "claude-cli-sonnet": {
+      "kind": "local",
+      "surface": "local process",
+      "trials": 1
+    }
+  },
+  "judges": [
+    "lexical"
+  ],
+  "notes": [
+    "Reviewers under test: claude-cli-haiku and claude-cli-sonnet are headless Claude Code sessions, one fresh session per pull request, driven by tools/claude_cli_reviewer.py with the prompt in tools/review_prompt.md. Haiku ran twice per case, Sonnet once. They are local pilot surfaces, not hosted review products. ruff is static analysis restricted to the lines each change added.",
+    "Cost: 120 reviews for $4.72 in total ($0.98 for 80 Haiku reviews, $3.74 for 40 Sonnet reviews). Hosted providers on free tiers cost nothing; this pilot did not.",
+    "Blinding: reviewers had a shell in their checkout and used it, including to run code. All 122 session transcripts (672 tool calls) were audited with tools/audit_cli_sessions.py: no call touched the benchmark's files, the upstream clone or the network.",
+    "Adjudication: one adjudicator, blind to which reviewer wrote a comment, with the upstream fix in hand. Every comment from a reviewer under test has a ruling except one that concerns Oracle only. A comment outside the labels was ruled a real issue only after its claim was reproduced by running Django just before and just after the change (in Chromium for the admin's JavaScript). Five of Haiku's comments were ruled noise, none of Sonnet's, and all five of ruff's.",
+    "Unblamed is not the same as clean: reviewers found nine reproducible regressions in six of the 21 unblamed control changes, and none of them is attributed in Django's history as of the mining date.",
+    "One comment describes a security-relevant problem: on Python 3.12 builds that lack a CPython fix, a Django security fix does not deliver what its release note relies on. It is ruled valid and its text is withheld (hindsight redact) until Django's security team has been told.",
+    "Labels changed because of this run, and the case-set fingerprint changed with them: one label was wrong and was corrected after a reviewer described the real upstream failure; one was narrowed; three rubrics were tightened after the alarm probe showed they accepted generic text. On the automatic judge's first pass, before any of this, the leaderboard read 55% for Haiku and 42% for Sonnet; it now reads 46% and 35%.",
+    "The assistant that helped write the rubrics and both pilot reviewers come from the same model family, so rubric wording may favour them. Every credited catch was ruled on by hand for that reason."
+  ]
+}

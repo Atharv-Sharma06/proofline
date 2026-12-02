@@ -1,0 +1,33 @@
+{
+  "lexical": {
+    "judge": "lexical",
+    "probes": 165,
+    "tp": 42,
+    "fn": 0,
+    "tn": 123,
+    "fp": 0,
+    "sensitivity": 1.0,
+    "specificity": 1.0,
+    "agreement": 1.0,
+    "kappa": 1.0,
+    "by_kind": {
+      "written": {
+        "n": 60,
+        "correct": 60
+      },
+      "reference": {
+        "n": 21,
+        "correct": 21
+      },
+      "transplant": {
+        "n": 63,
+        "correct": 63
+      },
+      "alarm": {
+        "n": 21,
+        "correct": 21
+      }
+    },
+    "errors": []
+  }
+}

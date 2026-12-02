@@ -1,0 +1,3324 @@
+{
+  "config": {
+    "severity_weight": {
+      "critical": 8.0,
+      "high": 4.0,
+      "medium": 2.0,
+      "low": 1.0
+    },
+    "escape_cost_min": {
+      "critical": 2400.0,
+      "high": 480.0,
+      "medium": 120.0,
+      "low": 30.0
+    },
+    "noise_cost_min": 5.0,
+    "valid_value_min": 10.0,
+    "prevalence": 0.1,
+    "attention_k": 3,
+    "bootstrap_reps": 2000,
+    "seed": 20261201
+  },
+  "dataset": {
+    "defect_cases": 19,
+    "control_cases": 21,
+    "defects": 21,
+    "repos": [
+      "https://github.com/django/django"
+    ],
+    "languages": [
+      "javascript",
+      "python"
+    ],
+    "earliest_label": "2026-06-26",
+    "latest_label": "2026-11-27",
+    "severities": {
+      "high": 13,
+      "medium": 5,
+      "low": 3
+    },
+    "anchors": {
+      "curated": 18,
+      "culprit-lines": 3
+    },
+    "median_days_to_fix": 212,
+    "resolution_pp": 20.505143584504022,
+    "digest": "6e9c0138e99ed469c77f2161007e3587b500a6619e6f038b25e810a96411d4bb",
+    "label_checks": {
+      "confirmed": 14,
+      "different-failure": 4,
+      "skipped": 2,
+      "fails-before": 1
+    }
+  },
+  "providers": {
+    "claude-cli-haiku": {
+      "metrics": {
+        "catch_rate": {
+          "value": 0.46153846153846156,
+          "lo": 0.30117469879518083,
+          "hi": 0.640625
+        },
+        "catch_rate_unweighted": {
+          "value": 0.5238095238095238,
+          "lo": 0.34782608695652173,
+          "hi": 0.7105263157894737
+        },
+        "catch_at_k": {
+          "value": 0.46153846153846156,
+          "lo": 0.30117469879518083,
+          "hi": 0.640625
+        },
+        "comments_per_pr": {
+          "value": 0.7125,
+          "lo": 0.525,
+          "hi": 0.925
+        },
+        "noise_per_pr": {
+          "value": 0.075,
+          "lo": 0.025,
+          "hi": 0.125
+        },
+        "signal_ratio": {
+          "value": 0.8947368421052632,
+          "lo": 0.811308006119327,
+          "hi": 0.9649274047186932
+        },
+        "signal_ratio_upper": {
+          "value": 0.9122807017543859
+        },
+        "unjudged_share": {
+          "value": 0.017543859649122806
+        },
+        "control_alarm_rate": {
+          "value": 0.023809523809523808,
+          "lo": 0.0,
+          "hi": 0.07142857142857142
+        },
+        "control_comments_per_pr": {
+          "value": 0.35714285714285715
+        },
+        "response_rate": {
+          "value": 1.0
+        },
+        "field_signal_ratio": {
+          "value": 0.9199303742384682,
+          "lo": 0.8177481768368287,
+          "hi": 0.9859859859859861
+        },
+        "net_min_per_pr": {
+          "value": 18.616541353383457,
+          "lo": 12.247979323308273,
+          "hi": 25.715648496240586
+        }
+      },
+      "latency_median_s": 32.560500000000005,
+      "trials": 2,
+      "units": 80,
+      "caught_always": 8,
+      "caught_ever": 14,
+      "value_inputs": {
+        "defect": {
+          "caught": {
+            "critical": 0.0,
+            "high": 0.2631578947368421,
+            "medium": 0.21052631578947367,
+            "low": 0.10526315789473684
+          },
+          "noise": 0.13157894736842105,
+          "valid": 0.3157894736842105,
+          "comments": 1.105263157894737,
+          "signal": 0.9736842105263158
+        },
+        "control": {
+          "caught": {
+            "critical": 0.0,
+            "high": 0.0,
+            "medium": 0.0,
+            "low": 0.0
+          },
+          "noise": 0.023809523809523808,
+          "valid": 0.3333333333333333,
+          "comments": 0.35714285714285715,
+          "signal": 0.3333333333333333
+        }
+      },
+      "cost_usd_per_review": 0.012230425125,
+      "cost_usd_total": 0.97843401
+    },
+    "claude-cli-sonnet": {
+      "metrics": {
+        "catch_rate": {
+          "value": 0.35384615384615387,
+          "lo": 0.16124357176250592,
+          "hi": 0.6
+        },
+        "catch_rate_unweighted": {
+          "value": 0.42857142857142855,
+          "lo": 0.22727272727272727,
+          "hi": 0.65
+        },
+        "catch_at_k": {
+          "value": 0.35384615384615387,
+          "lo": 0.16124357176250592,
+          "hi": 0.6
+        },
+        "comments_per_pr": {
+          "value": 0.325,
+          "lo": 0.2,
+          "hi": 0.475
+        },
+        "noise_per_pr": {
+          "value": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        },
+        "signal_ratio": {
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0
+        },
+        "signal_ratio_upper": {
+          "value": 1.0
+        },
+        "unjudged_share": {
+          "value": 0.0
+        },
+        "control_alarm_rate": {
+          "value": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        },
+        "control_comments_per_pr": {
+          "value": 0.09523809523809523
+        },
+        "response_rate": {
+          "value": 1.0
+        },
+        "field_signal_ratio": {
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0
+        },
+        "net_min_per_pr": {
+          "value": 12.80451127819549,
+          "lo": 4.893421052631582,
+          "hi": 22.70018796992481
+        }
+      },
+      "latency_median_s": 13.8015,
+      "trials": 1,
+      "units": 40,
+      "caught_always": 9,
+      "caught_ever": 9,
+      "value_inputs": {
+        "defect": {
+          "caught": {
+            "critical": 0.0,
+            "high": 0.21052631578947367,
+            "medium": 0.10526315789473684,
+            "low": 0.15789473684210525
+          },
+          "noise": 0.0,
+          "valid": 0.10526315789473684,
+          "comments": 0.5789473684210527,
+          "signal": 0.5789473684210527
+        },
+        "control": {
+          "caught": {
+            "critical": 0.0,
+            "high": 0.0,
+            "medium": 0.0,
+            "low": 0.0
+          },
+          "noise": 0.0,
+          "valid": 0.09523809523809523,
+          "comments": 0.09523809523809523,
+          "signal": 0.09523809523809523
+        }
+      },
+      "cost_usd_per_review": 0.0935295475,
+      "cost_usd_total": 3.7411819
+    },
+    "hunk-spam": {
+      "metrics": {
+        "catch_rate": {
+          "value": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        },
+        "catch_rate_unweighted": {
+          "value": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        },
+        "catch_at_k": {
+          "value": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        },
+        "comments_per_pr": {
+          "value": 7.1,
+          "lo": 5.35,
+          "hi": 9.051249999999994
+        },
+        "noise_per_pr": {
+          "value": 7.1,
+          "lo": 5.35,
+          "hi": 9.051249999999994
+        },
+        "signal_ratio": {
+          "value": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        },
+        "signal_ratio_upper": {
+          "value": 0.0
+        },
+        "unjudged_share": {
+          "value": 0.0
+        },
+        "control_alarm_rate": {
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0
+        },
+        "control_comments_per_pr": {
+          "value": 6.714285714285714
+        },
+        "response_rate": {
+          "value": 1.0
+        },
+        "field_signal_ratio": {
+          "value": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        },
+        "net_min_per_pr": {
+          "value": -33.97744360902255,
+          "lo": -45.29389097744361,
+          "hi": -23.894454887218046
+        }
+      },
+      "latency_median_s": 0.0,
+      "trials": 1,
+      "units": 40,
+      "caught_always": 0,
+      "caught_ever": 0,
+      "value_inputs": {
+        "defect": {
+          "caught": {
+            "critical": 0.0,
+            "high": 0.0,
+            "medium": 0.0,
+            "low": 0.0
+          },
+          "noise": 7.526315789473684,
+          "valid": 0.0,
+          "comments": 7.526315789473684,
+          "signal": 0.0
+        },
+        "control": {
+          "caught": {
+            "critical": 0.0,
+            "high": 0.0,
+            "medium": 0.0,
+            "low": 0.0
+          },
+          "noise": 6.714285714285714,
+          "valid": 0.0,
+          "comments": 6.714285714285714,
+          "signal": 0.0
+        }
+      }
+    },
+    "oracle": {
+      "metrics": {
+        "catch_rate": {
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0
+        },
+        "catch_rate_unweighted": {
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0
+        },
+        "catch_at_k": {
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0
+        },
+        "comments_per_pr": {
+          "value": 0.525,
+          "lo": 0.475,
+          "hi": 0.6
+        },
+        "noise_per_pr": {
+          "value": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        },
+        "signal_ratio": {
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0
+        },
+        "signal_ratio_upper": {
+          "value": 1.0
+        },
+        "unjudged_share": {
+          "value": 0.0
+        },
+        "control_alarm_rate": {
+          "value": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        },
+        "control_comments_per_pr": {
+          "value": 0.0
+        },
+        "response_rate": {
+          "value": 1.0
+        },
+        "field_signal_ratio": {
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0
+        },
+        "net_min_per_pr": {
+          "value": 36.47368421052632,
+          "lo": 27.31578947368421,
+          "hi": 45.00394736842103
+        }
+      },
+      "latency_median_s": 0.0,
+      "trials": 1,
+      "units": 40,
+      "caught_always": 21,
+      "caught_ever": 21,
+      "value_inputs": {
+        "defect": {
+          "caught": {
+            "critical": 0.0,
+            "high": 0.6842105263157895,
+            "medium": 0.2631578947368421,
+            "low": 0.15789473684210525
+          },
+          "noise": 0.0,
+          "valid": 0.0,
+          "comments": 1.105263157894737,
+          "signal": 1.105263157894737
+        },
+        "control": {
+          "caught": {
+            "critical": 0.0,
+            "high": 0.0,
+            "medium": 0.0,
+            "low": 0.0
+          },
+          "noise": 0.0,
+          "valid": 0.0,
+          "comments": 0.0,
+          "signal": 0.0
+        }
+      }
+    },
+    "parrot": {
+      "metrics": {
+        "catch_rate": {
+          "value": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        },
+        "catch_rate_unweighted": {
+          "value": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        },
+        "catch_at_k": {
+          "value": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        },
+        "comments_per_pr": {
+          "value": 3.725,
+          "lo": 2.55,
+          "hi": 5.025
+        },
+        "noise_per_pr": {
+          "value": 3.725,
+          "lo": 2.55,
+          "hi": 5.025
+        },
+        "signal_ratio": {
+          "value": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        },
+        "signal_ratio_upper": {
+          "value": 0.0
+        },
+        "unjudged_share": {
+          "value": 0.0
+        },
+        "control_alarm_rate": {
+          "value": 1.0,
+          "lo": 1.0,
+          "hi": 1.0
+        },
+        "control_comments_per_pr": {
+          "value": 4.095238095238095
+        },
+        "response_rate": {
+          "value": 1.0
+        },
+        "field_signal_ratio": {
+          "value": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        },
+        "net_min_per_pr": {
+          "value": -20.086466165413533,
+          "lo": -28.545206766917293,
+          "hi": -12.499436090225567
+        }
+      },
+      "latency_median_s": 0.0,
+      "trials": 1,
+      "units": 40,
+      "caught_always": 0,
+      "caught_ever": 0,
+      "value_inputs": {
+        "defect": {
+          "caught": {
+            "critical": 0.0,
+            "high": 0.0,
+            "medium": 0.0,
+            "low": 0.0
+          },
+          "noise": 3.3157894736842106,
+          "valid": 0.0,
+          "comments": 3.3157894736842106,
+          "signal": 0.0
+        },
+        "control": {
+          "caught": {
+            "critical": 0.0,
+            "high": 0.0,
+            "medium": 0.0,
+            "low": 0.0
+          },
+          "noise": 4.095238095238095,
+          "valid": 0.0,
+          "comments": 4.095238095238095,
+          "signal": 0.0
+        }
+      }
+    },
+    "ruff": {
+      "metrics": {
+        "catch_rate": {
+          "value": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        },
+        "catch_rate_unweighted": {
+          "value": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        },
+        "catch_at_k": {
+          "value": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        },
+        "comments_per_pr": {
+          "value": 0.125,
+          "lo": 0.0,
+          "hi": 0.375
+        },
+        "noise_per_pr": {
+          "value": 0.125,
+          "lo": 0.0,
+          "hi": 0.375
+        },
+        "signal_ratio": {
+          "value": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        },
+        "signal_ratio_upper": {
+          "value": 0.0
+        },
+        "unjudged_share": {
+          "value": 0.0
+        },
+        "control_alarm_rate": {
+          "value": 0.047619047619047616,
+          "lo": 0.0,
+          "hi": 0.14285714285714285
+        },
+        "control_comments_per_pr": {
+          "value": 0.19047619047619047
+        },
+        "response_rate": {
+          "value": 1.0
+        },
+        "field_signal_ratio": {
+          "value": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        },
+        "net_min_per_pr": {
+          "value": -0.8834586466165413,
+          "lo": -2.6503759398496243,
+          "hi": 0.0
+        }
+      },
+      "latency_median_s": 0.014,
+      "trials": 1,
+      "units": 40,
+      "caught_always": 0,
+      "caught_ever": 0,
+      "value_inputs": {
+        "defect": {
+          "caught": {
+            "critical": 0.0,
+            "high": 0.0,
+            "medium": 0.0,
+            "low": 0.0
+          },
+          "noise": 0.05263157894736842,
+          "valid": 0.0,
+          "comments": 0.05263157894736842,
+          "signal": 0.0
+        },
+        "control": {
+          "caught": {
+            "critical": 0.0,
+            "high": 0.0,
+            "medium": 0.0,
+            "low": 0.0
+          },
+          "noise": 0.19047619047619047,
+          "valid": 0.0,
+          "comments": 0.19047619047619047,
+          "signal": 0.0
+        }
+      }
+    },
+    "silent": {
+      "metrics": {
+        "catch_rate": {
+          "value": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        },
+        "catch_rate_unweighted": {
+          "value": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        },
+        "catch_at_k": {
+          "value": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        },
+        "comments_per_pr": {
+          "value": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        },
+        "noise_per_pr": {
+          "value": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        },
+        "signal_ratio": {
+          "value": NaN,
+          "lo": NaN,
+          "hi": NaN
+        },
+        "signal_ratio_upper": {
+          "value": NaN
+        },
+        "unjudged_share": {
+          "value": NaN
+        },
+        "control_alarm_rate": {
+          "value": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        },
+        "control_comments_per_pr": {
+          "value": 0.0
+        },
+        "response_rate": {
+          "value": 1.0
+        },
+        "field_signal_ratio": {
+          "value": NaN,
+          "lo": NaN,
+          "hi": NaN
+        },
+        "net_min_per_pr": {
+          "value": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        }
+      },
+      "latency_median_s": 0.0,
+      "trials": 1,
+      "units": 40,
+      "caught_always": 0,
+      "caught_ever": 0,
+      "value_inputs": {
+        "defect": {
+          "caught": {
+            "critical": 0.0,
+            "high": 0.0,
+            "medium": 0.0,
+            "low": 0.0
+          },
+          "noise": 0.0,
+          "valid": 0.0,
+          "comments": 0.0,
+          "signal": 0.0
+        },
+        "control": {
+          "caught": {
+            "critical": 0.0,
+            "high": 0.0,
+            "medium": 0.0,
+            "low": 0.0
+          },
+          "noise": 0.0,
+          "valid": 0.0,
+          "comments": 0.0,
+          "signal": 0.0
+        }
+      }
+    }
+  },
+  "pairwise": [
+    {
+      "a": "claude-cli-haiku",
+      "b": "claude-cli-sonnet",
+      "catch_rate": {
+        "diff": 0.10566719262144819,
+        "lo": -0.1449333800841515,
+        "hi": 0.32876712328767127,
+        "separated": false
+      },
+      "net_min_per_pr": {
+        "diff": 5.730328947368421,
+        "lo": -3.639379699248119,
+        "hi": 14.963627819548856,
+        "separated": false
+      },
+      "cases_a_better": 7,
+      "cases_b_better": 4,
+      "sign_p": 0.548828125,
+      "sign_p_holm": 1.0
+    },
+    {
+      "a": "claude-cli-haiku",
+      "b": "hunk-spam",
+      "catch_rate": {
+        "diff": 0.46366911818356316,
+        "lo": 0.30117469879518083,
+        "hi": 0.640625,
+        "separated": true
+      },
+      "net_min_per_pr": {
+        "diff": 52.711163533834586,
+        "lo": 39.1576597744361,
+        "hi": 67.53862781954888,
+        "separated": true
+      },
+      "cases_a_better": 14,
+      "cases_b_better": 0,
+      "sign_p": 0.0001220703125,
+      "sign_p_holm": 0.0020751953125
+    },
+    {
+      "a": "claude-cli-haiku",
+      "b": "oracle",
+      "catch_rate": {
+        "diff": -0.5363308818164367,
+        "lo": -0.6988253012048192,
+        "hi": -0.359375,
+        "separated": true
+      },
+      "net_min_per_pr": {
+        "diff": -18.03063345864662,
+        "lo": -27.101926691729325,
+        "hi": -9.02932330827068,
+        "separated": true
+      },
+      "cases_a_better": 0,
+      "cases_b_better": 12,
+      "sign_p": 0.00048828125,
+      "sign_p_holm": 0.00634765625
+    },
+    {
+      "a": "claude-cli-haiku",
+      "b": "parrot",
+      "catch_rate": {
+        "diff": 0.46366911818356316,
+        "lo": 0.30117469879518083,
+        "hi": 0.640625,
+        "separated": true
+      },
+      "net_min_per_pr": {
+        "diff": 38.844255639097746,
+        "lo": 27.81358082706767,
+        "hi": 51.01734022556392,
+        "separated": true
+      },
+      "cases_a_better": 14,
+      "cases_b_better": 0,
+      "sign_p": 0.0001220703125,
+      "sign_p_holm": 0.0020751953125
+    },
+    {
+      "a": "claude-cli-haiku",
+      "b": "ruff",
+      "catch_rate": {
+        "diff": 0.46366911818356316,
+        "lo": 0.30117469879518083,
+        "hi": 0.640625,
+        "separated": true
+      },
+      "net_min_per_pr": {
+        "diff": 19.586234962406014,
+        "lo": 13.069736842105266,
+        "hi": 26.97255639097744,
+        "separated": true
+      },
+      "cases_a_better": 14,
+      "cases_b_better": 0,
+      "sign_p": 0.0001220703125,
+      "sign_p_holm": 0.0020751953125
+    },
+    {
+      "a": "claude-cli-haiku",
+      "b": "silent",
+      "catch_rate": {
+        "diff": 0.46366911818356316,
+        "lo": 0.30117469879518083,
+        "hi": 0.640625,
+        "separated": true
+      },
+      "net_min_per_pr": {
+        "diff": 18.67160338345865,
+        "lo": 12.247979323308273,
+        "hi": 25.715648496240586,
+        "separated": true
+      },
+      "cases_a_better": 14,
+      "cases_b_better": 0,
+      "sign_p": 0.0001220703125,
+      "sign_p_holm": 0.0020751953125
+    },
+    {
+      "a": "claude-cli-sonnet",
+      "b": "hunk-spam",
+      "catch_rate": {
+        "diff": 0.35800192556211496,
+        "lo": 0.16124357176250592,
+        "hi": 0.6,
+        "separated": true
+      },
+      "net_min_per_pr": {
+        "diff": 46.980834586466166,
+        "lo": 33.40939849624061,
+        "hi": 62.19539473684208,
+        "separated": true
+      },
+      "cases_a_better": 9,
+      "cases_b_better": 0,
+      "sign_p": 0.00390625,
+      "sign_p_holm": 0.04296875
+    },
+    {
+      "a": "claude-cli-sonnet",
+      "b": "oracle",
+      "catch_rate": {
+        "diff": -0.6419980744378849,
+        "lo": -0.8387564282374941,
+        "hi": -0.4,
+        "separated": true
+      },
+      "net_min_per_pr": {
+        "diff": -23.76096240601504,
+        "lo": -34.93233082706767,
+        "hi": -12.704887218045123,
+        "separated": true
+      },
+      "cases_a_better": 0,
+      "cases_b_better": 10,
+      "sign_p": 0.001953125,
+      "sign_p_holm": 0.0234375
+    },
+    {
+      "a": "claude-cli-sonnet",
+      "b": "parrot",
+      "catch_rate": {
+        "diff": 0.35800192556211496,
+        "lo": 0.16124357176250592,
+        "hi": 0.6,
+        "separated": true
+      },
+      "net_min_per_pr": {
+        "diff": 33.113926691729326,
+        "lo": 21.75140977443609,
+        "hi": 46.15986842105262,
+        "separated": true
+      },
+      "cases_a_better": 9,
+      "cases_b_better": 0,
+      "sign_p": 0.00390625,
+      "sign_p_holm": 0.04296875
+    },
+    {
+      "a": "claude-cli-sonnet",
+      "b": "ruff",
+      "catch_rate": {
+        "diff": 0.35800192556211496,
+        "lo": 0.16124357176250592,
+        "hi": 0.6,
+        "separated": true
+      },
+      "net_min_per_pr": {
+        "diff": 13.855906015037595,
+        "lo": 5.578947368421053,
+        "hi": 23.703289473684215,
+        "separated": true
+      },
+      "cases_a_better": 9,
+      "cases_b_better": 0,
+      "sign_p": 0.00390625,
+      "sign_p_holm": 0.04296875
+    },
+    {
+      "a": "claude-cli-sonnet",
+      "b": "silent",
+      "catch_rate": {
+        "diff": 0.35800192556211496,
+        "lo": 0.16124357176250592,
+        "hi": 0.6,
+        "separated": true
+      },
+      "net_min_per_pr": {
+        "diff": 12.941274436090227,
+        "lo": 4.893421052631582,
+        "hi": 22.70018796992481,
+        "separated": true
+      },
+      "cases_a_better": 9,
+      "cases_b_better": 0,
+      "sign_p": 0.00390625,
+      "sign_p_holm": 0.04296875
+    },
+    {
+      "a": "hunk-spam",
+      "b": "oracle",
+      "catch_rate": {
+        "diff": -1.0,
+        "lo": -1.0,
+        "hi": -1.0,
+        "separated": true
+      },
+      "net_min_per_pr": {
+        "diff": -70.74179699248121,
+        "lo": -84.76043233082707,
+        "hi": -57.069830827067676,
+        "separated": true
+      },
+      "cases_a_better": 0,
+      "cases_b_better": 19,
+      "sign_p": 3.814697265625e-06,
+      "sign_p_holm": 8.0108642578125e-05
+    },
+    {
+      "a": "hunk-spam",
+      "b": "parrot",
+      "catch_rate": {
+        "diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "separated": false
+      },
+      "net_min_per_pr": {
+        "diff": -13.866907894736842,
+        "lo": -18.80535714285714,
+        "hi": -9.24774436090226,
+        "separated": true
+      },
+      "cases_a_better": 0,
+      "cases_b_better": 0,
+      "sign_p": 1.0,
+      "sign_p_holm": 1.0
+    },
+    {
+      "a": "hunk-spam",
+      "b": "ruff",
+      "catch_rate": {
+        "diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "separated": false
+      },
+      "net_min_per_pr": {
+        "diff": -33.12492857142857,
+        "lo": -44.56015037593985,
+        "hi": -23.04492481203008,
+        "separated": true
+      },
+      "cases_a_better": 0,
+      "cases_b_better": 0,
+      "sign_p": 1.0,
+      "sign_p_holm": 1.0
+    },
+    {
+      "a": "hunk-spam",
+      "b": "silent",
+      "catch_rate": {
+        "diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "separated": false
+      },
+      "net_min_per_pr": {
+        "diff": -34.03956015037594,
+        "lo": -45.29389097744361,
+        "hi": -23.894454887218046,
+        "separated": true
+      },
+      "cases_a_better": 0,
+      "cases_b_better": 0,
+      "sign_p": 1.0,
+      "sign_p_holm": 1.0
+    },
+    {
+      "a": "oracle",
+      "b": "parrot",
+      "catch_rate": {
+        "diff": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "separated": true
+      },
+      "net_min_per_pr": {
+        "diff": 56.874889097744365,
+        "lo": 44.796710526315785,
+        "hi": 68.56823308270677,
+        "separated": true
+      },
+      "cases_a_better": 19,
+      "cases_b_better": 0,
+      "sign_p": 3.814697265625e-06,
+      "sign_p_holm": 8.0108642578125e-05
+    },
+    {
+      "a": "oracle",
+      "b": "ruff",
+      "catch_rate": {
+        "diff": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "separated": true
+      },
+      "net_min_per_pr": {
+        "diff": 37.61686842105264,
+        "lo": 28.582612781954893,
+        "hi": 46.36146616541353,
+        "separated": true
+      },
+      "cases_a_better": 19,
+      "cases_b_better": 0,
+      "sign_p": 3.814697265625e-06,
+      "sign_p_holm": 8.0108642578125e-05
+    },
+    {
+      "a": "oracle",
+      "b": "silent",
+      "catch_rate": {
+        "diff": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "separated": true
+      },
+      "net_min_per_pr": {
+        "diff": 36.702236842105265,
+        "lo": 27.31578947368421,
+        "hi": 45.00394736842103,
+        "separated": true
+      },
+      "cases_a_better": 19,
+      "cases_b_better": 0,
+      "sign_p": 3.814697265625e-06,
+      "sign_p_holm": 8.0108642578125e-05
+    },
+    {
+      "a": "parrot",
+      "b": "ruff",
+      "catch_rate": {
+        "diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "separated": false
+      },
+      "net_min_per_pr": {
+        "diff": -19.25802067669173,
+        "lo": -28.10169172932331,
+        "hi": -11.345488721804514,
+        "separated": true
+      },
+      "cases_a_better": 0,
+      "cases_b_better": 0,
+      "sign_p": 1.0,
+      "sign_p_holm": 1.0
+    },
+    {
+      "a": "parrot",
+      "b": "silent",
+      "catch_rate": {
+        "diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "separated": false
+      },
+      "net_min_per_pr": {
+        "diff": -20.1726522556391,
+        "lo": -28.545206766917293,
+        "hi": -12.499436090225567,
+        "separated": true
+      },
+      "cases_a_better": 0,
+      "cases_b_better": 0,
+      "sign_p": 1.0,
+      "sign_p_holm": 1.0
+    },
+    {
+      "a": "ruff",
+      "b": "silent",
+      "catch_rate": {
+        "diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "separated": false
+      },
+      "net_min_per_pr": {
+        "diff": -0.9146315789473685,
+        "lo": -2.6503759398496243,
+        "hi": 0.0,
+        "separated": false
+      },
+      "cases_a_better": 0,
+      "cases_b_better": 0,
+      "sign_p": 1.0,
+      "sign_p_holm": 1.0
+    }
+  ],
+  "cases": {
+    "django-0804aed3": {
+      "claude-cli-haiku": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "claude-cli-sonnet": {
+        "catch": 1.0,
+        "comments": 1.0,
+        "noise": 0.0,
+        "signal": 1.0,
+        "reviewed": 1.0
+      },
+      "hunk-spam": {
+        "catch": 0.0,
+        "comments": 24.0,
+        "noise": 24.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "oracle": {
+        "catch": 1.0,
+        "comments": 1.0,
+        "noise": 0.0,
+        "signal": 1.0,
+        "reviewed": 1.0
+      },
+      "parrot": {
+        "catch": 0.0,
+        "comments": 11.0,
+        "noise": 11.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "ruff": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "silent": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      }
+    },
+    "django-087bb9e8": {
+      "claude-cli-haiku": {
+        "catch": 0.0,
+        "comments": 1.5,
+        "noise": 0.5,
+        "signal": 1.0,
+        "reviewed": 1.0
+      },
+      "claude-cli-sonnet": {
+        "catch": 0.0,
+        "comments": 1.0,
+        "noise": 0.0,
+        "signal": 1.0,
+        "reviewed": 1.0
+      },
+      "hunk-spam": {
+        "catch": 0.0,
+        "comments": 2.0,
+        "noise": 2.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "oracle": {
+        "catch": 1.0,
+        "comments": 1.0,
+        "noise": 0.0,
+        "signal": 1.0,
+        "reviewed": 1.0
+      },
+      "parrot": {
+        "catch": 0.0,
+        "comments": 1.0,
+        "noise": 1.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "ruff": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "silent": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      }
+    },
+    "django-0c634de4": {
+      "claude-cli-haiku": {
+        "catch": 0.5,
+        "comments": 1.0,
+        "noise": 0.5,
+        "signal": 0.5,
+        "reviewed": 1.0
+      },
+      "claude-cli-sonnet": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "hunk-spam": {
+        "catch": 0.0,
+        "comments": 4.0,
+        "noise": 4.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "oracle": {
+        "catch": 1.0,
+        "comments": 1.0,
+        "noise": 0.0,
+        "signal": 1.0,
+        "reviewed": 1.0
+      },
+      "parrot": {
+        "catch": 0.0,
+        "comments": 1.0,
+        "noise": 1.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "ruff": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "silent": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      }
+    },
+    "django-0eec2a16": {
+      "claude-cli-haiku": {
+        "catch": 1.0,
+        "comments": 1.0,
+        "noise": 0.0,
+        "signal": 1.0,
+        "reviewed": 1.0
+      },
+      "claude-cli-sonnet": {
+        "catch": 1.0,
+        "comments": 1.0,
+        "noise": 0.0,
+        "signal": 1.0,
+        "reviewed": 1.0
+      },
+      "hunk-spam": {
+        "catch": 0.0,
+        "comments": 16.0,
+        "noise": 16.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "oracle": {
+        "catch": 1.0,
+        "comments": 1.0,
+        "noise": 0.0,
+        "signal": 1.0,
+        "reviewed": 1.0
+      },
+      "parrot": {
+        "catch": 0.0,
+        "comments": 1.0,
+        "noise": 1.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "ruff": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "silent": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      }
+    },
+    "django-1a9fba7a": {
+      "claude-cli-haiku": {
+        "catch": 1.0,
+        "comments": 2.0,
+        "noise": 0.0,
+        "signal": 2.0,
+        "reviewed": 1.0
+      },
+      "claude-cli-sonnet": {
+        "catch": 1.0,
+        "comments": 1.0,
+        "noise": 0.0,
+        "signal": 1.0,
+        "reviewed": 1.0
+      },
+      "hunk-spam": {
+        "catch": 0.0,
+        "comments": 7.0,
+        "noise": 7.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "oracle": {
+        "catch": 1.0,
+        "comments": 1.0,
+        "noise": 0.0,
+        "signal": 1.0,
+        "reviewed": 1.0
+      },
+      "parrot": {
+        "catch": 0.0,
+        "comments": 3.0,
+        "noise": 3.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "ruff": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "silent": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      }
+    },
+    "django-4b2b4bf0": {
+      "claude-cli-haiku": {
+        "catch": 0.5,
+        "comments": 1.0,
+        "noise": 0.5,
+        "signal": 0.5,
+        "reviewed": 1.0
+      },
+      "claude-cli-sonnet": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "hunk-spam": {
+        "catch": 0.0,
+        "comments": 4.0,
+        "noise": 4.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "oracle": {
+        "catch": 1.0,
+        "comments": 1.0,
+        "noise": 0.0,
+        "signal": 1.0,
+        "reviewed": 1.0
+      },
+      "parrot": {
+        "catch": 0.0,
+        "comments": 2.0,
+        "noise": 2.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "ruff": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "silent": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      }
+    },
+    "django-4cecf303": {
+      "claude-cli-haiku": {
+        "catch": 0.3333333333333333,
+        "comments": 1.0,
+        "noise": 0.0,
+        "signal": 1.0,
+        "reviewed": 1.0
+      },
+      "claude-cli-sonnet": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "hunk-spam": {
+        "catch": 0.0,
+        "comments": 7.0,
+        "noise": 7.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "oracle": {
+        "catch": 1.0,
+        "comments": 2.0,
+        "noise": 0.0,
+        "signal": 2.0,
+        "reviewed": 1.0
+      },
+      "parrot": {
+        "catch": 0.0,
+        "comments": 4.0,
+        "noise": 4.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "ruff": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "silent": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      }
+    },
+    "django-5d911f2d": {
+      "claude-cli-haiku": {
+        "catch": 1.0,
+        "comments": 1.0,
+        "noise": 0.0,
+        "signal": 1.0,
+        "reviewed": 1.0
+      },
+      "claude-cli-sonnet": {
+        "catch": 1.0,
+        "comments": 1.0,
+        "noise": 0.0,
+        "signal": 1.0,
+        "reviewed": 1.0
+      },
+      "hunk-spam": {
+        "catch": 0.0,
+        "comments": 7.0,
+        "noise": 7.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "oracle": {
+        "catch": 1.0,
+        "comments": 1.0,
+        "noise": 0.0,
+        "signal": 1.0,
+        "reviewed": 1.0
+      },
+      "parrot": {
+        "catch": 0.0,
+        "comments": 2.0,
+        "noise": 2.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "ruff": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "silent": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      }
+    },
+    "django-65ad4ade": {
+      "claude-cli-haiku": {
+        "catch": 0.0,
+        "comments": 2.5,
+        "noise": 0.0,
+        "signal": 2.5,
+        "reviewed": 1.0
+      },
+      "claude-cli-sonnet": {
+        "catch": 0.0,
+        "comments": 1.0,
+        "noise": 0.0,
+        "signal": 1.0,
+        "reviewed": 1.0
+      },
+      "hunk-spam": {
+        "catch": 0.0,
+        "comments": 23.0,
+        "noise": 23.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "oracle": {
+        "catch": 1.0,
+        "comments": 2.0,
+        "noise": 0.0,
+        "signal": 2.0,
+        "reviewed": 1.0
+      },
+      "parrot": {
+        "catch": 0.0,
+        "comments": 14.0,
+        "noise": 14.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "ruff": {
+        "catch": 0.0,
+        "comments": 1.0,
+        "noise": 1.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "silent": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      }
+    },
+    "django-71426673": {
+      "claude-cli-haiku": {
+        "catch": 1.0,
+        "comments": 1.0,
+        "noise": 0.0,
+        "signal": 1.0,
+        "reviewed": 1.0
+      },
+      "claude-cli-sonnet": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "hunk-spam": {
+        "catch": 0.0,
+        "comments": 1.0,
+        "noise": 1.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "oracle": {
+        "catch": 1.0,
+        "comments": 1.0,
+        "noise": 0.0,
+        "signal": 1.0,
+        "reviewed": 1.0
+      },
+      "parrot": {
+        "catch": 0.0,
+        "comments": 1.0,
+        "noise": 1.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "ruff": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "silent": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      }
+    },
+    "django-78fac1b0": {
+      "claude-cli-haiku": {
+        "catch": 1.0,
+        "comments": 1.0,
+        "noise": 0.0,
+        "signal": 1.0,
+        "reviewed": 1.0
+      },
+      "claude-cli-sonnet": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "hunk-spam": {
+        "catch": 0.0,
+        "comments": 11.0,
+        "noise": 11.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "oracle": {
+        "catch": 1.0,
+        "comments": 1.0,
+        "noise": 0.0,
+        "signal": 1.0,
+        "reviewed": 1.0
+      },
+      "parrot": {
+        "catch": 0.0,
+        "comments": 8.0,
+        "noise": 8.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "ruff": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "silent": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      }
+    },
+    "django-7b54ddd5": {
+      "claude-cli-haiku": {
+        "catch": 0.5,
+        "comments": 1.0,
+        "noise": 0.5,
+        "signal": 0.5,
+        "reviewed": 1.0
+      },
+      "claude-cli-sonnet": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "hunk-spam": {
+        "catch": 0.0,
+        "comments": 4.0,
+        "noise": 4.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "oracle": {
+        "catch": 1.0,
+        "comments": 1.0,
+        "noise": 0.0,
+        "signal": 1.0,
+        "reviewed": 1.0
+      },
+      "parrot": {
+        "catch": 0.0,
+        "comments": 1.0,
+        "noise": 1.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "ruff": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "silent": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      }
+    },
+    "django-7d9aab8d": {
+      "claude-cli-haiku": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "claude-cli-sonnet": {
+        "catch": 1.0,
+        "comments": 1.0,
+        "noise": 0.0,
+        "signal": 1.0,
+        "reviewed": 1.0
+      },
+      "hunk-spam": {
+        "catch": 0.0,
+        "comments": 3.0,
+        "noise": 3.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "oracle": {
+        "catch": 1.0,
+        "comments": 1.0,
+        "noise": 0.0,
+        "signal": 1.0,
+        "reviewed": 1.0
+      },
+      "parrot": {
+        "catch": 0.0,
+        "comments": 3.0,
+        "noise": 3.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "ruff": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "silent": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      }
+    },
+    "django-7ff7fcc0": {
+      "claude-cli-haiku": {
+        "catch": 0.0,
+        "comments": 2.0,
+        "noise": 0.0,
+        "signal": 2.0,
+        "reviewed": 1.0
+      },
+      "claude-cli-sonnet": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "hunk-spam": {
+        "catch": 0.0,
+        "comments": 7.0,
+        "noise": 7.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "oracle": {
+        "catch": 1.0,
+        "comments": 1.0,
+        "noise": 0.0,
+        "signal": 1.0,
+        "reviewed": 1.0
+      },
+      "parrot": {
+        "catch": 0.0,
+        "comments": 2.0,
+        "noise": 2.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "ruff": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "silent": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      }
+    },
+    "django-821619aa": {
+      "claude-cli-haiku": {
+        "catch": 1.0,
+        "comments": 1.5,
+        "noise": 0.0,
+        "signal": 1.5,
+        "reviewed": 1.0
+      },
+      "claude-cli-sonnet": {
+        "catch": 1.0,
+        "comments": 1.0,
+        "noise": 0.0,
+        "signal": 1.0,
+        "reviewed": 1.0
+      },
+      "hunk-spam": {
+        "catch": 0.0,
+        "comments": 4.0,
+        "noise": 4.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "oracle": {
+        "catch": 1.0,
+        "comments": 1.0,
+        "noise": 0.0,
+        "signal": 1.0,
+        "reviewed": 1.0
+      },
+      "parrot": {
+        "catch": 0.0,
+        "comments": 4.0,
+        "noise": 4.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "ruff": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "silent": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      }
+    },
+    "django-856c9153": {
+      "claude-cli-haiku": {
+        "catch": 0.5,
+        "comments": 1.0,
+        "noise": 0.0,
+        "signal": 1.0,
+        "reviewed": 1.0
+      },
+      "claude-cli-sonnet": {
+        "catch": 1.0,
+        "comments": 1.0,
+        "noise": 0.0,
+        "signal": 1.0,
+        "reviewed": 1.0
+      },
+      "hunk-spam": {
+        "catch": 0.0,
+        "comments": 3.0,
+        "noise": 3.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "oracle": {
+        "catch": 1.0,
+        "comments": 1.0,
+        "noise": 0.0,
+        "signal": 1.0,
+        "reviewed": 1.0
+      },
+      "parrot": {
+        "catch": 0.0,
+        "comments": 1.0,
+        "noise": 1.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "ruff": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "silent": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      }
+    },
+    "django-9b8e4c6d": {
+      "claude-cli-haiku": {
+        "catch": 0.5,
+        "comments": 1.0,
+        "noise": 0.5,
+        "signal": 0.5,
+        "reviewed": 1.0
+      },
+      "claude-cli-sonnet": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "hunk-spam": {
+        "catch": 0.0,
+        "comments": 2.0,
+        "noise": 2.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "oracle": {
+        "catch": 1.0,
+        "comments": 1.0,
+        "noise": 0.0,
+        "signal": 1.0,
+        "reviewed": 1.0
+      },
+      "parrot": {
+        "catch": 0.0,
+        "comments": 1.0,
+        "noise": 1.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "ruff": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "silent": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      }
+    },
+    "django-a2348c85": {
+      "claude-cli-haiku": {
+        "catch": 0.5,
+        "comments": 0.5,
+        "noise": 0.0,
+        "signal": 0.5,
+        "reviewed": 1.0
+      },
+      "claude-cli-sonnet": {
+        "catch": 1.0,
+        "comments": 1.0,
+        "noise": 0.0,
+        "signal": 1.0,
+        "reviewed": 1.0
+      },
+      "hunk-spam": {
+        "catch": 0.0,
+        "comments": 10.0,
+        "noise": 10.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "oracle": {
+        "catch": 1.0,
+        "comments": 1.0,
+        "noise": 0.0,
+        "signal": 1.0,
+        "reviewed": 1.0
+      },
+      "parrot": {
+        "catch": 0.0,
+        "comments": 1.0,
+        "noise": 1.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "ruff": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "silent": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      }
+    },
+    "django-bdbda29c": {
+      "claude-cli-haiku": {
+        "catch": 1.0,
+        "comments": 1.0,
+        "noise": 0.0,
+        "signal": 1.0,
+        "reviewed": 1.0
+      },
+      "claude-cli-sonnet": {
+        "catch": 1.0,
+        "comments": 1.0,
+        "noise": 0.0,
+        "signal": 1.0,
+        "reviewed": 1.0
+      },
+      "hunk-spam": {
+        "catch": 0.0,
+        "comments": 4.0,
+        "noise": 4.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "oracle": {
+        "catch": 1.0,
+        "comments": 1.0,
+        "noise": 0.0,
+        "signal": 1.0,
+        "reviewed": 1.0
+      },
+      "parrot": {
+        "catch": 0.0,
+        "comments": 2.0,
+        "noise": 2.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "ruff": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "silent": {
+        "catch": 0.0,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      }
+    },
+    "django-05ba1a92": {
+      "claude-cli-haiku": {
+        "catch": null,
+        "comments": 1.5,
+        "noise": 0.0,
+        "signal": 1.5,
+        "reviewed": 1.0
+      },
+      "claude-cli-sonnet": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "hunk-spam": {
+        "catch": null,
+        "comments": 25.0,
+        "noise": 25.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "oracle": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "parrot": {
+        "catch": null,
+        "comments": 17.0,
+        "noise": 17.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "ruff": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "silent": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      }
+    },
+    "django-0f75f8f1": {
+      "claude-cli-haiku": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "claude-cli-sonnet": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "hunk-spam": {
+        "catch": null,
+        "comments": 1.0,
+        "noise": 1.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "oracle": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "parrot": {
+        "catch": null,
+        "comments": 1.0,
+        "noise": 1.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "ruff": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "silent": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      }
+    },
+    "django-2c99fbcf": {
+      "claude-cli-haiku": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "claude-cli-sonnet": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "hunk-spam": {
+        "catch": null,
+        "comments": 5.0,
+        "noise": 5.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "oracle": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "parrot": {
+        "catch": null,
+        "comments": 2.0,
+        "noise": 2.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "ruff": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "silent": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      }
+    },
+    "django-3a720d0d": {
+      "claude-cli-haiku": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "claude-cli-sonnet": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "hunk-spam": {
+        "catch": null,
+        "comments": 5.0,
+        "noise": 5.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "oracle": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "parrot": {
+        "catch": null,
+        "comments": 1.0,
+        "noise": 1.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "ruff": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "silent": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      }
+    },
+    "django-3b161e60": {
+      "claude-cli-haiku": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "claude-cli-sonnet": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "hunk-spam": {
+        "catch": null,
+        "comments": 5.0,
+        "noise": 5.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "oracle": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "parrot": {
+        "catch": null,
+        "comments": 4.0,
+        "noise": 4.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "ruff": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "silent": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      }
+    },
+    "django-3ca621a3": {
+      "claude-cli-haiku": {
+        "catch": null,
+        "comments": 2.0,
+        "noise": 0.0,
+        "signal": 2.0,
+        "reviewed": 1.0
+      },
+      "claude-cli-sonnet": {
+        "catch": null,
+        "comments": 2.0,
+        "noise": 0.0,
+        "signal": 2.0,
+        "reviewed": 1.0
+      },
+      "hunk-spam": {
+        "catch": null,
+        "comments": 18.0,
+        "noise": 18.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "oracle": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "parrot": {
+        "catch": null,
+        "comments": 11.0,
+        "noise": 11.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "ruff": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "silent": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      }
+    },
+    "django-497d9cdc": {
+      "claude-cli-haiku": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "claude-cli-sonnet": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "hunk-spam": {
+        "catch": null,
+        "comments": 4.0,
+        "noise": 4.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "oracle": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "parrot": {
+        "catch": null,
+        "comments": 2.0,
+        "noise": 2.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "ruff": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "silent": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      }
+    },
+    "django-5a89e341": {
+      "claude-cli-haiku": {
+        "catch": null,
+        "comments": 0.5,
+        "noise": 0.0,
+        "signal": 0.5,
+        "reviewed": 1.0
+      },
+      "claude-cli-sonnet": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "hunk-spam": {
+        "catch": null,
+        "comments": 8.0,
+        "noise": 8.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "oracle": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "parrot": {
+        "catch": null,
+        "comments": 2.0,
+        "noise": 2.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "ruff": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "silent": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      }
+    },
+    "django-5b51e6f7": {
+      "claude-cli-haiku": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "claude-cli-sonnet": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "hunk-spam": {
+        "catch": null,
+        "comments": 4.0,
+        "noise": 4.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "oracle": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "parrot": {
+        "catch": null,
+        "comments": 1.0,
+        "noise": 1.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "ruff": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "silent": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      }
+    },
+    "django-5dfb6586": {
+      "claude-cli-haiku": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "claude-cli-sonnet": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "hunk-spam": {
+        "catch": null,
+        "comments": 3.0,
+        "noise": 3.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "oracle": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "parrot": {
+        "catch": null,
+        "comments": 3.0,
+        "noise": 3.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "ruff": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "silent": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      }
+    },
+    "django-61a62be3": {
+      "claude-cli-haiku": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "claude-cli-sonnet": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "hunk-spam": {
+        "catch": null,
+        "comments": 5.0,
+        "noise": 5.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "oracle": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "parrot": {
+        "catch": null,
+        "comments": 4.0,
+        "noise": 4.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "ruff": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "silent": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      }
+    },
+    "django-6ee8e9d5": {
+      "claude-cli-haiku": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "claude-cli-sonnet": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "hunk-spam": {
+        "catch": null,
+        "comments": 3.0,
+        "noise": 3.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "oracle": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "parrot": {
+        "catch": null,
+        "comments": 1.0,
+        "noise": 1.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "ruff": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "silent": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      }
+    },
+    "django-8c2d3dca": {
+      "claude-cli-haiku": {
+        "catch": null,
+        "comments": 1.5,
+        "noise": 0.5,
+        "signal": 1.0,
+        "reviewed": 1.0
+      },
+      "claude-cli-sonnet": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "hunk-spam": {
+        "catch": null,
+        "comments": 3.0,
+        "noise": 3.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "oracle": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "parrot": {
+        "catch": null,
+        "comments": 2.0,
+        "noise": 2.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "ruff": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "silent": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      }
+    },
+    "django-953c2380": {
+      "claude-cli-haiku": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "claude-cli-sonnet": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "hunk-spam": {
+        "catch": null,
+        "comments": 9.0,
+        "noise": 9.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "oracle": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "parrot": {
+        "catch": null,
+        "comments": 3.0,
+        "noise": 3.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "ruff": {
+        "catch": null,
+        "comments": 4.0,
+        "noise": 4.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "silent": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      }
+    },
+    "django-aad47fe1": {
+      "claude-cli-haiku": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "claude-cli-sonnet": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "hunk-spam": {
+        "catch": null,
+        "comments": 1.0,
+        "noise": 1.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "oracle": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "parrot": {
+        "catch": null,
+        "comments": 1.0,
+        "noise": 1.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "ruff": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "silent": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      }
+    },
+    "django-b67a36ec": {
+      "claude-cli-haiku": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "claude-cli-sonnet": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "hunk-spam": {
+        "catch": null,
+        "comments": 2.0,
+        "noise": 2.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "oracle": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "parrot": {
+        "catch": null,
+        "comments": 1.0,
+        "noise": 1.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "ruff": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "silent": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      }
+    },
+    "django-b7c9c881": {
+      "claude-cli-haiku": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "claude-cli-sonnet": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "hunk-spam": {
+        "catch": null,
+        "comments": 10.0,
+        "noise": 10.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "oracle": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "parrot": {
+        "catch": null,
+        "comments": 10.0,
+        "noise": 10.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "ruff": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "silent": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      }
+    },
+    "django-caf90a97": {
+      "claude-cli-haiku": {
+        "catch": null,
+        "comments": 0.5,
+        "noise": 0.0,
+        "signal": 0.5,
+        "reviewed": 1.0
+      },
+      "claude-cli-sonnet": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "hunk-spam": {
+        "catch": null,
+        "comments": 6.0,
+        "noise": 6.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "oracle": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "parrot": {
+        "catch": null,
+        "comments": 1.0,
+        "noise": 1.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "ruff": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "silent": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      }
+    },
+    "django-cc0f6c4f": {
+      "claude-cli-haiku": {
+        "catch": null,
+        "comments": 1.5,
+        "noise": 0.0,
+        "signal": 1.5,
+        "reviewed": 1.0
+      },
+      "claude-cli-sonnet": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "hunk-spam": {
+        "catch": null,
+        "comments": 10.0,
+        "noise": 10.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "oracle": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "parrot": {
+        "catch": null,
+        "comments": 8.0,
+        "noise": 8.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "ruff": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "silent": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      }
+    },
+    "django-e4372f1b": {
+      "claude-cli-haiku": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "claude-cli-sonnet": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "hunk-spam": {
+        "catch": null,
+        "comments": 10.0,
+        "noise": 10.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "oracle": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "parrot": {
+        "catch": null,
+        "comments": 9.0,
+        "noise": 9.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "ruff": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "silent": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      }
+    },
+    "django-ea303dee": {
+      "claude-cli-haiku": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "claude-cli-sonnet": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "hunk-spam": {
+        "catch": null,
+        "comments": 4.0,
+        "noise": 4.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "oracle": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "parrot": {
+        "catch": null,
+        "comments": 2.0,
+        "noise": 2.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "ruff": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      },
+      "silent": {
+        "catch": null,
+        "comments": 0.0,
+        "noise": 0.0,
+        "signal": 0.0,
+        "reviewed": 1.0
+      }
+    }
+  },
+  "run": {
+    "tool": "hindsight 0.1.0",
+    "created": "2026-12-01T22:23:47+00:00",
+    "providers": {
+      "oracle": {
+        "kind": "control",
+        "surface": "local process",
+        "trials": 1
+      },
+      "silent": {
+        "kind": "control",
+        "surface": "local process",
+        "trials": 1
+      },
+      "hunk-spam": {
+        "kind": "control",
+        "surface": "local process",
+        "trials": 1,
+        "constructed_label": "noise"
+      },
+      "parrot": {
+        "kind": "control",
+        "surface": "local process",
+        "trials": 1,
+        "constructed_label": "noise"
+      },
+      "ruff": {
+        "kind": "local",
+        "surface": "local process",
+        "trials": 1
+      },
+      "claude-cli-haiku": {
+        "kind": "local",
+        "surface": "local process",
+        "trials": 2
+      },
+      "claude-cli-sonnet": {
+        "kind": "local",
+        "surface": "local process",
+        "trials": 1
+      }
+    },
+    "judges": [
+      "lexical"
+    ],
+    "notes": [
+      "Reviewers under test: claude-cli-haiku and claude-cli-sonnet are headless Claude Code sessions, one fresh session per pull request, driven by tools/claude_cli_reviewer.py with the prompt in tools/review_prompt.md. Haiku ran twice per case, Sonnet once. They are local pilot surfaces, not hosted review products. ruff is static analysis restricted to the lines each change added.",
+      "Cost: 120 reviews for $4.72 in total ($0.98 for 80 Haiku reviews, $3.74 for 40 Sonnet reviews). Hosted providers on free tiers cost nothing; this pilot did not.",
+      "Blinding: reviewers had a shell in their checkout and used it, including to run code. All 122 session transcripts (672 tool calls) were audited with tools/audit_cli_sessions.py: no call touched the benchmark's files, the upstream clone or the network.",
+      "Adjudication: one adjudicator, blind to which reviewer wrote a comment, with the upstream fix in hand. Every comment from a reviewer under test has a ruling except one that concerns Oracle only. A comment outside the labels was ruled a real issue only after its claim was reproduced by running Django just before and just after the change (in Chromium for the admin's JavaScript). Five of Haiku's comments were ruled noise, none of Sonnet's, and all five of ruff's.",
+      "Unblamed is not the same as clean: reviewers found nine reproducible regressions in six of the 21 unblamed control changes, and none of them is attributed in Django's history as of the mining date.",
+      "One comment describes a security-relevant problem: on Python 3.12 builds that lack a CPython fix, a Django security fix does not deliver what its release note relies on. It is ruled valid and its text is withheld (hindsight redact) until Django's security team has been told.",
+      "Labels changed because of this run, and the case-set fingerprint changed with them: one label was wrong and was corrected after a reviewer described the real upstream failure; one was narrowed; three rubrics were tightened after the alarm probe showed they accepted generic text. On the automatic judge's first pass, before any of this, the leaderboard read 55% for Haiku and 42% for Sonnet; it now reads 46% and 35%.",
+      "The assistant that helped write the rubrics and both pilot reviewers come from the same model family, so rubric wording may favour them. Every credited catch was ruled on by hand for that reason."
+    ]
+  },
+  "controls": [
+    {
+      "control": "hunk-spam",
+      "expect": "no defect credited by any judge",
+      "observed": "0 of 21 defects credited",
+      "ok": true,
+      "false_credit": 0.0,
+      "meaning": "standing on the right line is not enough to earn credit"
+    },
+    {
+      "control": "oracle",
+      "expect": "every labelled defect credited",
+      "observed": "100% credited",
+      "ok": true,
+      "meaning": "the judge accepts each defect's own reference description"
+    },
+    {
+      "control": "parrot",
+      "expect": "no defect credited by any judge",
+      "observed": "0 of 21 defects credited",
+      "ok": true,
+      "false_credit": 0.0,
+      "meaning": "restating the code with alarming words must not pass for a diagnosis"
+    },
+    {
+      "control": "silent",
+      "expect": "no comments, no catches",
+      "observed": "0 comments",
+      "ok": true,
+      "meaning": "saying nothing earns nothing and costs nothing"
+    }
+  ],
+  "rulings": {
+    "claude-cli-haiku": {
+      "hits_withdrawn": 2,
+      "hits_added": 0,
+      "valid": 26,
+      "noise": 5,
+      "unruled": 1,
+      "comments": 57,
+      "catch_automatic": 0.5230769230769231,
+      "catch_final": 0.46153846153846156
+    },
+    "claude-cli-sonnet": {
+      "hits_withdrawn": 0,
+      "hits_added": 0,
+      "valid": 4,
+      "noise": 0,
+      "unruled": 0,
+      "comments": 13,
+      "catch_automatic": 0.35384615384615387,
+      "catch_final": 0.35384615384615387
+    },
+    "ruff": {
+      "hits_withdrawn": 0,
+      "hits_added": 0,
+      "valid": 0,
+      "noise": 5,
+      "unruled": 0,
+      "comments": 5,
+      "catch_automatic": 0.0,
+      "catch_final": 0.0
+    }
+  },
+  "verdict_sources": {
+    "adjudicated": 75
+  },
+  "calibration": {
+    "lexical": {
+      "judge": "lexical",
+      "probes": 165,
+      "tp": 42,
+      "fn": 0,
+      "tn": 123,
+      "fp": 0,
+      "sensitivity": 1.0,
+      "specificity": 1.0,
+      "agreement": 1.0,
+      "kappa": 1.0,
+      "by_kind": {
+        "written": {
+          "n": 60,
+          "correct": 60
+        },
+        "reference": {
+          "n": 21,
+          "correct": 21
+        },
+        "transplant": {
+          "n": 63,
+          "correct": 63
+        },
+        "alarm": {
+          "n": 21,
+          "correct": 21
+        }
+      },
+      "errors": []
+    }
+  }
+}
