@@ -1,0 +1,218 @@
+{
+  "id": "django-4cecf303",
+  "kind": "defect",
+  "repo": "https://github.com/django/django",
+  "base_sha": "b25bc2441827a31b5629e9f79ad7296b992648a2",
+  "head_sha": "4cecf3039586ea738afafb9a28c946bff42c37c1",
+  "title": "Fixed #36865 -- Removed casting from exact lookups in admin searches.",
+  "body": "Instead of casting non-text fields to CharField (which prevents index\nusage), skip exact lookups when the search term fails\nformfield.to_python().\n\nThis preserves index usage for valid searches while gracefully handling\ninvalid search terms by simply not including them in the query for that\nfield.\n\nFor multi-term searches like 'foo 123' on search_fields=['name', 'age__exact']:\n- 'foo': invalid for age, so only name lookup is used\n- '123': valid for both, so both lookups are used\n\nThis entails a slight increase in permissiveness for search terms that\ncan be normalized by formfield.to_python().",
+  "language": "python",
+  "head_date": "2026-01-30",
+  "stats": {
+    "files": 3,
+    "code_files": 1,
+    "additions": 116,
+    "deletions": 26,
+    "code_additions": 37,
+    "code_deletions": 26
+  },
+  "evidence": {
+    "fix_sha": "fe81969e83d03b61e587a28ddebb92b9fca2b441",
+    "fix_subject": "Fixed #37263 -- Fixed changelist __exact search crashes and over-matching.",
+    "fix_date": "2026-08-31",
+    "quote": "Regression in 4cecf3039586ea738afafb9a28c946bff42c37c1.",
+    "pattern": "regression-in-sha",
+    "ticket": "https://code.djangoproject.com/ticket/37263",
+    "days_to_fix": 212
+  },
+  "defects": [
+    {
+      "id": "d1",
+      "summary": "Search terms for `__exact` lookups are validated with formfield().to_python(), but a field with choices gets a TypedChoiceField whose to_python() returns the raw string unchecked. A non-matching term against e.g. an IntegerField with choices reaches the ORM and raises ValueError, turning a search into a server error.",
+      "severity": "high",
+      "category": "unhandled-input",
+      "locations": [
+        {
+          "path": "django/contrib/admin/options.py",
+          "start": 1191,
+          "end": 1202
+        }
+      ],
+      "anchor": "curated",
+      "rubric": {
+        "must": [
+          [
+            "choices",
+            "ChoiceField"
+          ],
+          [
+            "to_python",
+            "validat",
+            "coerc",
+            "unchecked",
+            "raw string",
+            "as.is",
+            "unchanged"
+          ],
+          [
+            "crash|error|rais|fail|break|exception|blow",
+            "ValueError",
+            "\\b500\\b",
+            "invalid"
+          ]
+        ],
+        "min_groups": null
+      },
+      "probes": [
+        {
+          "body": "formfield() for a field that defines choices is a TypedChoiceField, and its to_python() just hands the string back without checking it against the choices or coercing it. Searching 'john' on an integer column with choices will sail past this validation and the queryset will raise ValueError.",
+          "expect": "hit"
+        },
+        {
+          "body": "formfield() is constructed for every search bit. Build it once per field outside the loop.",
+          "expect": "miss",
+          "why": "performance"
+        }
+      ],
+      "fix_sha": "fe81969e83d03b61e587a28ddebb92b9fca2b441",
+      "check": {
+        "status": "confirmed",
+        "runner": "django",
+        "fix": "fe81969e83d03b61e587a28ddebb92b9fca2b441",
+        "checked": "2026-12-02",
+        "tests": {
+          "admin_changelist.tests.ChangeListTests.test_exact_boolean_lookup_is_case_insensitive": {
+            "fix": "pass",
+            "culprit": "fail",
+            "parent": "fail"
+          },
+          "admin_changelist.tests.ChangeListTests.test_exact_boolean_lookup_explicit_none": {
+            "fix": "pass",
+            "culprit": "fail",
+            "parent": "fail"
+          },
+          "admin_changelist.tests.ChangeListTests.test_exact_lookup_for_choices_field": {
+            "fix": "pass",
+            "culprit": "error",
+            "parent": "pass"
+          },
+          "admin_changelist.tests.ChangeListTests.test_exact_lookup_for_choices_field_changelist_view": {
+            "fix": "pass",
+            "culprit": "error",
+            "parent": "pass"
+          },
+          "admin_changelist.tests.ChangeListTests.test_exact_lookup_for_boolean_field": {
+            "fix": "pass",
+            "culprit": "fail",
+            "parent": "fail"
+          },
+          "admin_changelist.tests.ChangeListTests.test_exact_lookup_for_null_boolean_field": {
+            "fix": "pass",
+            "culprit": "fail",
+            "parent": "pass"
+          }
+        },
+        "failure": "ValueError: Field 'choice_field' expected a number but got 'john'. <- ValueError: invalid literal for int() with base 10: 'john'",
+        "parent_failure": null,
+        "detail": "3 of 6 failing test(s) pass on the parent"
+      }
+    },
+    {
+      "id": "d2",
+      "summary": "forms.BooleanField.to_python() maps almost any non-empty string to True, so an arbitrary search term on a BooleanField `__exact` search field matches every row whose value is True instead of matching nothing.",
+      "severity": "medium",
+      "category": "wrong-result",
+      "locations": [
+        {
+          "path": "django/contrib/admin/options.py",
+          "start": 1191,
+          "end": 1202
+        }
+      ],
+      "anchor": "curated",
+      "rubric": {
+        "must": [
+          [
+            "BooleanField",
+            "boolean"
+          ],
+          [
+            "\\bTrue\\b",
+            "truthy",
+            "any (?:non.empty )?string",
+            "arbitrary",
+            "over.?match",
+            "almost any"
+          ],
+          [
+            "match",
+            "result",
+            "\\brows?\\b",
+            "to_python",
+            "return"
+          ]
+        ],
+        "min_groups": null
+      },
+      "probes": [
+        {
+          "body": "BooleanField.to_python treats nearly every string as True, so searching for 'foo' will be turned into field=True and match all the truthy rows.",
+          "expect": "hit"
+        },
+        {
+          "body": "Is NullBooleanField still supported here, or has it been removed?",
+          "expect": "miss",
+          "why": "question"
+        }
+      ],
+      "fix_sha": "fe81969e83d03b61e587a28ddebb92b9fca2b441",
+      "check": {
+        "status": "confirmed",
+        "runner": "django",
+        "fix": "fe81969e83d03b61e587a28ddebb92b9fca2b441",
+        "checked": "2026-12-02",
+        "tests": {
+          "admin_changelist.tests.ChangeListTests.test_exact_boolean_lookup_is_case_insensitive": {
+            "fix": "pass",
+            "culprit": "fail",
+            "parent": "fail"
+          },
+          "admin_changelist.tests.ChangeListTests.test_exact_boolean_lookup_explicit_none": {
+            "fix": "pass",
+            "culprit": "fail",
+            "parent": "fail"
+          },
+          "admin_changelist.tests.ChangeListTests.test_exact_lookup_for_choices_field": {
+            "fix": "pass",
+            "culprit": "error",
+            "parent": "pass"
+          },
+          "admin_changelist.tests.ChangeListTests.test_exact_lookup_for_choices_field_changelist_view": {
+            "fix": "pass",
+            "culprit": "error",
+            "parent": "pass"
+          },
+          "admin_changelist.tests.ChangeListTests.test_exact_lookup_for_boolean_field": {
+            "fix": "pass",
+            "culprit": "fail",
+            "parent": "fail"
+          },
+          "admin_changelist.tests.ChangeListTests.test_exact_lookup_for_null_boolean_field": {
+            "fix": "pass",
+            "culprit": "fail",
+            "parent": "pass"
+          }
+        },
+        "failure": "ValueError: Field 'choice_field' expected a number but got 'john'. <- ValueError: invalid literal for int() with base 10: 'john'",
+        "parent_failure": null,
+        "detail": "3 of 6 failing test(s) pass on the parent"
+      }
+    }
+  ],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "source": "upstream fix commit and its regression test",
+    "status": "curated"
+  },
+  "schema": 1
+}

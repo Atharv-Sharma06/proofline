@@ -1,0 +1,28 @@
+{
+  "id": "django-05ba1a92",
+  "kind": "control",
+  "repo": "https://github.com/django/django",
+  "base_sha": "601914722956cc41f1f2c53972d669ddee6ffc04",
+  "head_sha": "05ba1a9228128614fb3c475f1c4bdf0160f44dba",
+  "title": "Fixed #36661 -- Added introspection of database-level delete options.",
+  "body": "",
+  "language": "python",
+  "head_date": "2025-10-31",
+  "stats": {
+    "files": 12,
+    "code_files": 7,
+    "additions": 185,
+    "deletions": 31,
+    "code_additions": 94,
+    "code_deletions": 27
+  },
+  "evidence": null,
+  "defects": [],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "status": "auto",
+    "matched_to": "django-1a9fba7a",
+    "survival_checked_at": "2f3b1ef1235c500019a1dc6de44cc15b1389fd53"
+  },
+  "schema": 1
+}

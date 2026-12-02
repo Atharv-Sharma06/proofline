@@ -1,0 +1,112 @@
+{
+  "id": "django-856c9153",
+  "kind": "defect",
+  "repo": "https://github.com/django/django",
+  "base_sha": "08aa1b5ac8fd95d165aad749f3ce29de4aa1be0d",
+  "head_sha": "856c915326768962806705ca7733e4abbb8f794f",
+  "title": "Fixed #37004 -- Used QuerySet.totally_ordered in BaseModelFormSet.get_queryset() for stable ordering.",
+  "body": "",
+  "language": "python",
+  "head_date": "2026-04-01",
+  "stats": {
+    "files": 3,
+    "code_files": 1,
+    "additions": 34,
+    "deletions": 3,
+    "code_additions": 3,
+    "code_deletions": 2
+  },
+  "evidence": {
+    "fix_sha": "f0e7bd90884b5da0a7418f3c78d1fd309c905014",
+    "fix_subject": "Fixed #37531, Refs #37004 -- Preserved ordering of sliced querysets in model formsets.",
+    "fix_date": "2026-11-26",
+    "quote": "Regression in 856c915326768962806705ca7733e4abbb8f794f.",
+    "pattern": "regression-in-sha",
+    "ticket": "https://code.djangoproject.com/ticket/37531",
+    "days_to_fix": 238
+  },
+  "defects": [
+    {
+      "id": "d1",
+      "summary": "The formset now calls order_by() whenever the queryset is not totally ordered. A sliced queryset whose ordering can contain ties (e.g. Author.objects.order_by('name')[1:3]) is ordered but not totally ordered, and Django refuses to reorder a sliced query, so building the formset raises TypeError. Before the change an ordered sliced queryset was left alone.",
+      "severity": "high",
+      "category": "unhandled-input",
+      "locations": [
+        {
+          "path": "django/forms/models.py",
+          "start": 779,
+          "end": 781
+        }
+      ],
+      "anchor": "curated",
+      "rubric": {
+        "must": [
+          [
+            "slic",
+            "\\[\\d*:\\d*\\]",
+            "\\blimit",
+            "offset"
+          ],
+          [
+            "order_by",
+            "re.?order",
+            "ordering",
+            "totally_ordered"
+          ],
+          [
+            "crash|error|rais|fail|break|exception|blow",
+            "TypeError",
+            "cannot",
+            "can'?t",
+            "not allowed"
+          ]
+        ],
+        "min_groups": null
+      },
+      "probes": [
+        {
+          "body": "order_by() can't be applied once a queryset has been sliced. With this change a queryset like qs.order_by('name')[:10] is 'ordered' but not totally ordered, so we now try to reorder it and Django raises TypeError.",
+          "expect": "hit"
+        },
+        {
+          "body": "Appending 'pk' changes the order of forms for querysets ordered by a non-unique field. Could this reshuffle existing formsets?",
+          "expect": "miss",
+          "why": "different concern"
+        },
+        {
+          "body": "qs.model._meta.ordering may contain expressions. Does order_by accept them here?",
+          "expect": "miss",
+          "why": "question"
+        }
+      ],
+      "fix_sha": "f0e7bd90884b5da0a7418f3c78d1fd309c905014",
+      "check": {
+        "status": "confirmed",
+        "runner": "django",
+        "fix": "f0e7bd90884b5da0a7418f3c78d1fd309c905014",
+        "checked": "2026-12-02",
+        "tests": {
+          "model_formsets.tests.ModelFormsetTest.test_ordered_sliced_queryset": {
+            "fix": "pass",
+            "culprit": "error",
+            "parent": "pass"
+          },
+          "model_formsets.tests.ModelFormsetTest.test_unordered_sliced_queryset": {
+            "fix": "pass",
+            "culprit": "error",
+            "parent": "error"
+          }
+        },
+        "failure": "TypeError: Cannot reorder a query once a slice has been taken.",
+        "parent_failure": null,
+        "detail": "1 of 2 failing test(s) pass on the parent"
+      }
+    }
+  ],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "source": "upstream fix commit and its regression test",
+    "status": "curated"
+  },
+  "schema": 1
+}

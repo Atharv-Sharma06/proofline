@@ -1,0 +1,105 @@
+{
+  "id": "django-5d911f2d",
+  "kind": "defect",
+  "repo": "https://github.com/django/django",
+  "base_sha": "e8c6322b4f2ab4df610bb480003a54c88f32210e",
+  "head_sha": "5d911f2d2fecc703be91b2b9b28acc59d34b35f3",
+  "title": "Fixed #35738 -- Deprecated double-dot variable lookups.",
+  "body": "",
+  "language": "python",
+  "head_date": "2026-04-28",
+  "stats": {
+    "files": 4,
+    "code_files": 1,
+    "additions": 73,
+    "deletions": 2,
+    "code_additions": 18,
+    "code_deletions": 1
+  },
+  "evidence": {
+    "fix_sha": "b5388a3a80cafcce2e34196d8e81cf5b48eb33bb",
+    "fix_subject": "Fixed #37257, Refs #35738 -- Prevented double-dot deprecation warnings for template literals.",
+    "fix_date": "2026-08-10",
+    "quote": "Regression in 5d911f2d2fecc703be91b2b9b28acc59d34b35f3.",
+    "pattern": "regression-in-sha",
+    "ticket": "https://code.djangoproject.com/ticket/37257",
+    "days_to_fix": 103
+  },
+  "defects": [
+    {
+      "id": "d1",
+      "summary": "The deprecation check tests `'..' in str(filter_expression.var)`. For a literal, `var` is the resolved constant rather than a variable lookup, so templates containing string literals with two dots, such as `{{ \"a..b\" }}` or `{{ 'a..b'|upper }}`, raise the double-dot deprecation warning although no lookup is involved.",
+      "severity": "low",
+      "category": "false-alarm-check",
+      "locations": [
+        {
+          "path": "django/template/base.py",
+          "start": 558,
+          "end": 558
+        }
+      ],
+      "anchor": "culprit-lines",
+      "rubric": {
+        "must": [
+          [
+            "literal",
+            "constant",
+            "quoted",
+            "not (?:always )?a variable",
+            "non.variable",
+            "is_var",
+            "string (?:like|such as|containing|with|value)"
+          ],
+          [
+            "warn",
+            "deprecat",
+            "false positive",
+            "spurious",
+            "incorrectly",
+            "wrongly"
+          ]
+        ],
+        "min_groups": null
+      },
+      "probes": [
+        {
+          "body": "filter_expression.var isn't always a Variable. For something like {{ \"v1..v2\" }} it's the literal string, and str() of that contains '..', so this will emit the deprecation warning for a plain string constant.",
+          "expect": "hit"
+        },
+        {
+          "body": "Should this warning pass stacklevel so it points at the template rather than the parser?",
+          "expect": "miss",
+          "why": "different concern"
+        },
+        {
+          "body": "Please add the warning to the deprecation timeline docs.",
+          "expect": "miss",
+          "why": "docs request"
+        }
+      ],
+      "fix_sha": "b5388a3a80cafcce2e34196d8e81cf5b48eb33bb",
+      "check": {
+        "status": "confirmed",
+        "runner": "django",
+        "fix": "b5388a3a80cafcce2e34196d8e81cf5b48eb33bb",
+        "checked": "2026-12-02",
+        "tests": {
+          "template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_double_dot_in_literal": {
+            "fix": "pass",
+            "culprit": "error",
+            "parent": "pass"
+          }
+        },
+        "failure": "django.utils.deprecation.RemovedInDjango70Warning: Support for double-dot lookups '..' which maps to a lookup of the empty string is deprecated.",
+        "parent_failure": null,
+        "detail": "1 of 1 failing test(s) pass on the parent"
+      }
+    }
+  ],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "source": "upstream fix commit and its regression test",
+    "status": "curated"
+  },
+  "schema": 1
+}

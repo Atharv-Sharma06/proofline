@@ -1,0 +1,28 @@
+{
+  "id": "django-0f75f8f1",
+  "kind": "control",
+  "repo": "https://github.com/django/django",
+  "base_sha": "315dbe675df338ae66c8fa43274a76ecbed7ef67",
+  "head_sha": "0f75f8f1ff2078cde3c1701851c754b91c6baf44",
+  "title": "Optimized View.dispatch() a bit.",
+  "body": "",
+  "language": "python",
+  "head_date": "2025-10-12",
+  "stats": {
+    "files": 1,
+    "code_files": 1,
+    "additions": 3,
+    "deletions": 4,
+    "code_additions": 3,
+    "code_deletions": 4
+  },
+  "evidence": null,
+  "defects": [],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "status": "auto",
+    "matched_to": "django-856c9153",
+    "survival_checked_at": "2f3b1ef1235c500019a1dc6de44cc15b1389fd53"
+  },
+  "schema": 1
+}

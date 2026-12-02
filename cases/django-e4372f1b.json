@@ -1,0 +1,28 @@
+{
+  "id": "django-e4372f1b",
+  "kind": "control",
+  "repo": "https://github.com/django/django",
+  "base_sha": "97cab5fe6526ca175ae520711c61a25c4f8cbb11",
+  "head_sha": "e4372f1b5c8877bd0ed792606eb97641ca913368",
+  "title": "Refs #35972 -- Returned params in a tuple in further expressions.",
+  "body": "",
+  "language": "python",
+  "head_date": "2026-02-27",
+  "stats": {
+    "files": 2,
+    "code_files": 1,
+    "additions": 12,
+    "deletions": 12,
+    "code_additions": 10,
+    "code_deletions": 10
+  },
+  "evidence": null,
+  "defects": [],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "status": "auto",
+    "matched_to": "django-0c634de4",
+    "survival_checked_at": "2f3b1ef1235c500019a1dc6de44cc15b1389fd53"
+  },
+  "schema": 1
+}

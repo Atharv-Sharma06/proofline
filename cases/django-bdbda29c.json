@@ -1,0 +1,109 @@
+{
+  "id": "django-bdbda29c",
+  "kind": "defect",
+  "repo": "https://github.com/django/django",
+  "base_sha": "7112007fcaf7a7db8a4a6bb1d45b51d8fa41d0b7",
+  "head_sha": "bdbda29c3e126754c3ae04ceb5c5d35d49aae01c",
+  "title": "Fixed #29303 -- Avoided mutating original view in non_atomic_requests().",
+  "body": "Previously non_atomic_requests() mutated the _non_atomic_requests\nattribute of the original view function instead of returning a new wrapper.",
+  "language": "python",
+  "head_date": "2026-07-13",
+  "stats": {
+    "files": 2,
+    "code_files": 1,
+    "additions": 23,
+    "deletions": 4,
+    "code_additions": 10,
+    "code_deletions": 3
+  },
+  "evidence": {
+    "fix_sha": "93d7e82b6a67aa56a2d9dababfefb8bda543786e",
+    "fix_subject": "Fixed #37382, Refs #29303 -- Made @non_atomic_requests recognize async views.",
+    "fix_date": "2026-10-09",
+    "quote": "Regression in bdbda29c3e126754c3ae04ceb5c5d35d49aae01c.",
+    "pattern": "regression-in-sha",
+    "ticket": "https://code.djangoproject.com/ticket/37382",
+    "days_to_fix": 87
+  },
+  "defects": [
+    {
+      "id": "d1",
+      "summary": "non_atomic_requests now always returns a plain synchronous wrapper. When the decorated view is `async def`, the wrapper is not a coroutine function, so Django treats the view as synchronous and anything that checks iscoroutinefunction(view) gets the wrong answer: async views decorated with @non_atomic_requests stop being handled as async views.",
+      "severity": "high",
+      "category": "async",
+      "locations": [
+        {
+          "path": "django/db/transaction.py",
+          "start": 345,
+          "end": 347
+        }
+      ],
+      "anchor": "culprit-lines",
+      "rubric": {
+        "must": [
+          [
+            "async",
+            "coroutine",
+            "awaitable",
+            "asyncio"
+          ],
+          [
+            "\\bsync",
+            "synchronous",
+            "not (?:be )?(?:a )?coroutine",
+            "no longer (?:be )?(?:a )?coroutine",
+            "iscoroutinefunction",
+            "markcoroutinefunction",
+            "never awaited",
+            "not awaited",
+            "\\blos[et]",
+            "isn'?t (?:a )?coroutine",
+            "treated as",
+            "detect",
+            "recogni[sz]e"
+          ]
+        ],
+        "min_groups": null
+      },
+      "probes": [
+        {
+          "body": "If `view` is an async def, this wrapper is a regular function that returns a coroutine. asyncio.iscoroutinefunction(wrapper) is False, so Django will treat the decorated view as sync; the async-ness of the original is lost.",
+          "expect": "hit"
+        },
+        {
+          "body": "@wraps copies __dict__, so a _non_atomic_requests attribute already set on the original view is copied to the wrapper too. Is that intended?",
+          "expect": "miss",
+          "why": "different concern"
+        },
+        {
+          "body": "Could we avoid the extra call overhead by copying the function object instead of wrapping it?",
+          "expect": "miss",
+          "why": "performance"
+        }
+      ],
+      "fix_sha": "93d7e82b6a67aa56a2d9dababfefb8bda543786e",
+      "check": {
+        "status": "confirmed",
+        "runner": "django",
+        "fix": "93d7e82b6a67aa56a2d9dababfefb8bda543786e",
+        "checked": "2026-12-02",
+        "tests": {
+          "handlers.tests.TransactionsPerRequestTests.test_no_auto_transaction_async": {
+            "fix": "pass",
+            "culprit": "error",
+            "parent": "pass"
+          }
+        },
+        "failure": "ValueError: The view handlers.views.not_in_transaction_async didn't return an HttpResponse object. It returned an unawaited coroutine instead. You may need to add an 'await' into your view.",
+        "parent_failure": null,
+        "detail": "1 of 1 failing test(s) pass on the parent"
+      }
+    }
+  ],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "source": "upstream fix commit and its regression test",
+    "status": "curated"
+  },
+  "schema": 1
+}

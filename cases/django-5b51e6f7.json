@@ -1,0 +1,28 @@
+{
+  "id": "django-5b51e6f7",
+  "kind": "control",
+  "repo": "https://github.com/django/django",
+  "base_sha": "edde2891c355103ba455f3fea95cff962e40962c",
+  "head_sha": "5b51e6f759f2ba993219347435149173c756c478",
+  "title": "Fixed #36611, Refs #36580 -- Added system check for multicolumn ForeignObject in Meta.indexes/constraints/unique_together.",
+  "body": "ForeignObjects with multiple `from_fields` are not supported in these\noptions.\n\nCo-authored-by: Jacob Walls <jacobtylerwalls@gmail.com>\nCo-authored-by: Natalia <124304+nessita@users.noreply.github.com>",
+  "language": "python",
+  "head_date": "2025-10-13",
+  "stats": {
+    "files": 4,
+    "code_files": 1,
+    "additions": 69,
+    "deletions": 0,
+    "code_additions": 14,
+    "code_deletions": 0
+  },
+  "evidence": null,
+  "defects": [],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "status": "auto",
+    "matched_to": "django-7b54ddd5",
+    "survival_checked_at": "2f3b1ef1235c500019a1dc6de44cc15b1389fd53"
+  },
+  "schema": 1
+}

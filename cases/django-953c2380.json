@@ -1,0 +1,28 @@
+{
+  "id": "django-953c2380",
+  "kind": "control",
+  "repo": "https://github.com/django/django",
+  "base_sha": "7e9885f99cee771b51692fadc5592bdbf19641aa",
+  "head_sha": "953c238058c0ce387a1a41cb491bfc1875d73ad0",
+  "title": "Fixed CVE-2026-33034 -- Enforced DATA_UPLOAD_MAX_MEMORY_SIZE on body size in ASGI requests.",
+  "body": "The `body` property in `HttpRequest` checks DATA_UPLOAD_MAX_MEMORY_SIZE\nagainst the declared `Content-Length` header before reading. On the ASGI\npath, chunked requests carry no `Content-Length`, so the check evaluated\nto 0 and always passed regardless of the actual body size.\n\nThis work adds a new check on the actual number of bytes consumed.\n\nThanks to Superior for the report, and to Jake Howard and Jacob Walls\nfor reviews.",
+  "language": "python",
+  "head_date": "2026-04-07",
+  "stats": {
+    "files": 5,
+    "code_files": 1,
+    "additions": 219,
+    "deletions": 9,
+    "code_additions": 21,
+    "code_deletions": 9
+  },
+  "evidence": null,
+  "defects": [],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "status": "auto",
+    "matched_to": "django-7ff7fcc0",
+    "survival_checked_at": "2f3b1ef1235c500019a1dc6de44cc15b1389fd53"
+  },
+  "schema": 1
+}

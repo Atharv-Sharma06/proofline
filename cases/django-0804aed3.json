@@ -1,0 +1,118 @@
+{
+  "id": "django-0804aed3",
+  "kind": "defect",
+  "repo": "https://github.com/django/django",
+  "base_sha": "a6304ac10554b97ea2458d27144e02db6dd95230",
+  "head_sha": "0804aed32017f835eb8aa7cf053a935f5bea7c7f",
+  "title": "Fixed #35899 -- Allowed multiline template tags.",
+  "body": "Co-authored-by: tim-mccurrach <34194722+tim-mccurrach@users.noreply.github.com>",
+  "language": "python",
+  "head_date": "2026-10-28",
+  "stats": {
+    "files": 11,
+    "code_files": 3,
+    "additions": 371,
+    "deletions": 38,
+    "code_additions": 73,
+    "code_deletions": 26
+  },
+  "evidence": {
+    "fix_sha": "bafcd3390d48a4cb7fb135948ec10f4fd421a303",
+    "fix_subject": "Fixed #37530, #37518 -- Fixed raw block closing tag matching for comment and verbatim tags.",
+    "fix_date": "2026-11-23",
+    "quote": "Regression in 0804aed32017f835eb8aa7cf053a935f5bea7c7f.",
+    "pattern": "regression-in-sha",
+    "ticket": "https://code.djangoproject.com/ticket/37530",
+    "days_to_fix": 26
+  },
+  "defects": [
+    {
+      "id": "d1",
+      "summary": "The closing-tag pattern for a named verbatim block joins `endverbatim` and the block name with `\\s*`, which also matches no whitespace at all, so `{% endverbatimnote %}` closes `{% verbatim note %}`. The separator must be `\\s+`.",
+      "severity": "low",
+      "category": "regex",
+      "locations": [
+        {
+          "path": "django/template/base.py",
+          "start": 461,
+          "end": 464
+        }
+      ],
+      "anchor": "curated",
+      "rubric": {
+        "must": [
+          [
+            "\\\\s\\*",
+            "zero (?:or more )?whitespace",
+            "no (?:white)?space",
+            "without (?:a |any )?(?:white)?space",
+            "optional (?:white)?space",
+            "separator",
+            "run together",
+            "concatenat"
+          ],
+          [
+            "block name",
+            "\\bname\\b",
+            "label",
+            "between",
+            "\\bbits\\b"
+          ],
+          [
+            "endverbatim",
+            "closing tag",
+            "end tag"
+          ]
+        ],
+        "min_groups": null
+      },
+      "probes": [
+        {
+          "body": "Joining with `\\s*` allows zero whitespace between `endverbatim` and the block name, so `{% endverbatimfoo %}` would be accepted as the closing tag for `{% verbatim foo %}`. This should be `\\s+`.",
+          "expect": "hit"
+        },
+        {
+          "body": "re.compile is called for every named verbatim tag; cache the compiled closing-tag pattern per block name.",
+          "expect": "miss",
+          "why": "performance remark on the right lines"
+        },
+        {
+          "body": "Block names are passed through re.escape, good. Could we have a test with a name containing a dot?",
+          "expect": "miss",
+          "why": "test request"
+        }
+      ],
+      "fix_sha": "bafcd3390d48a4cb7fb135948ec10f4fd421a303",
+      "check": {
+        "status": "confirmed",
+        "runner": "django",
+        "fix": "bafcd3390d48a4cb7fb135948ec10f4fd421a303",
+        "checked": "2026-12-02",
+        "tests": {
+          "template_tests.syntax_tests.test_basic.BasicSyntaxTests.test_multiline_raw_closing_tags_disabled": {
+            "fix": "pass",
+            "culprit": "error",
+            "parent": "error"
+          },
+          "template_tests.syntax_tests.test_verbatim.VerbatimTagTests.test_closing_tag_requires_separator": {
+            "fix": "pass",
+            "culprit": "error",
+            "parent": "pass"
+          }
+        },
+        "failure": "django.template.exceptions.TemplateSyntaxError: Template: closing_tag_without_separator, Invalid block tag on line 1: 'endverbatimnote', expected 'endverbatim'. Did you forget to register or load this tag? <- KeyError: 'endverbatimnote'",
+        "parent_failure": null,
+        "detail": "1 of 2 failing test(s) pass on the parent"
+      }
+    }
+  ],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "source": "upstream fix commit and its regression test",
+    "notes": [
+      "Rubric tightened on 2026-12-02, after the pilot: the alarm calibration probe showed it accepted generic alarm text that only named the identifiers involved."
+    ],
+    "status": "curated"
+  },
+  "schema": 1
+}

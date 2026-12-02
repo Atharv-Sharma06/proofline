@@ -1,0 +1,28 @@
+{
+  "id": "django-5a89e341",
+  "kind": "control",
+  "repo": "https://github.com/django/django",
+  "base_sha": "d75d57c2c06934a65feabd206129b9d1a230a1da",
+  "head_sha": "5a89e341bfc77dd67b7fd57b7091b6430558e1f4",
+  "title": "Fixed CVE-2026-5766 -- Enforced DATA_UPLOAD_MAX_MEMORY_SIZE in MemoryFileUploadHandler on ASGI.",
+  "body": "In ASGI deployments, Content-Length is not guaranteed to reflect the\nactual request body size, so relying on it to gate memory allocation\nallowed the limit to be bypassed. The handler now enforces\nDATA_UPLOAD_MAX_MEMORY_SIZE regardless of the declared header value.\n\nThanks to Kyle Agronick for the report. Refs #35289.\n\nCo-authored-by: Natalia <124304+nessita@users.noreply.github.com>",
+  "language": "python",
+  "head_date": "2026-05-05",
+  "stats": {
+    "files": 5,
+    "code_files": 1,
+    "additions": 114,
+    "deletions": 5,
+    "code_additions": 18,
+    "code_deletions": 3
+  },
+  "evidence": null,
+  "defects": [],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "status": "auto",
+    "matched_to": "django-5d911f2d",
+    "survival_checked_at": "2f3b1ef1235c500019a1dc6de44cc15b1389fd53"
+  },
+  "schema": 1
+}

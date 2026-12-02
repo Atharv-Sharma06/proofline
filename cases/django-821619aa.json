@@ -1,0 +1,124 @@
+{
+  "id": "django-821619aa",
+  "kind": "defect",
+  "repo": "https://github.com/django/django",
+  "base_sha": "a321d961b03d47b7f0c2e21a2370fc9e74c1889b",
+  "head_sha": "821619aa8771ef211c4c4922001efdf914201ca3",
+  "title": "Refs #28586 -- Simplified related descriptor get_queryset() methods.",
+  "body": "Modify these methods to accept an instance parameter which is clearer and\nallows us to set the instance hint earlier.",
+  "language": "python",
+  "head_date": "2025-10-16",
+  "stats": {
+    "files": 1,
+    "code_files": 1,
+    "additions": 14,
+    "deletions": 8,
+    "code_additions": 14,
+    "code_deletions": 8
+  },
+  "evidence": {
+    "fix_sha": "60a17fccf4f2fa31b823b0f938005897f2f3ef16",
+    "fix_subject": "Fixed #37300 -- Preserved parent instance hints on custom Prefetch querysets.",
+    "fix_date": "2026-08-31",
+    "quote": "Regression in 821619aa8771ef211c4c4922001efdf914201ca3.",
+    "pattern": "regression-in-sha",
+    "ticket": "https://code.djangoproject.com/ticket/37300",
+    "days_to_fix": 319
+  },
+  "defects": [
+    {
+      "id": "d1",
+      "summary": "get_prefetch_querysets() used to call queryset._add_hints(instance=instances[0]) on whichever queryset was in use. After the refactor the instance hint is only supplied through get_queryset(), i.e. only for the default queryset. A custom queryset passed with Prefetch(queryset=...) no longer receives it, so database routers that rely on hints['instance'] stop seeing it for forward foreign key and reverse one-to-one prefetches.",
+      "severity": "medium",
+      "category": "behaviour-change",
+      "locations": [
+        {
+          "path": "django/db/models/fields/related_descriptors.py",
+          "start": 180,
+          "end": 182
+        },
+        {
+          "path": "django/db/models/fields/related_descriptors.py",
+          "start": 473,
+          "end": 475
+        }
+      ],
+      "anchor": "curated",
+      "rubric": {
+        "must": [
+          [
+            "hint"
+          ],
+          [
+            "custom",
+            "user.(?:supplied|provided)",
+            "Prefetch",
+            "querysets\\[0\\]",
+            "passed.in",
+            "provided queryset",
+            "explicit queryset",
+            "supplie[ds]",
+            "own queryset"
+          ],
+          [
+            "no longer",
+            "lost",
+            "missing",
+            "dropp",
+            "never (?:added|set|applied)",
+            "not (?:be )?(?:set|added|applied|receiv)",
+            "without",
+            "skipp",
+            "only (?:for|when|applied)",
+            "rout"
+          ]
+        ],
+        "min_groups": null
+      },
+      "probes": [
+        {
+          "body": "Previously _add_hints(instance=...) ran regardless of where the queryset came from. Now when a Prefetch supplies its own queryset we take querysets[0] as it is and the instance hint is never added, which changes what db routers see.",
+          "expect": "hit"
+        },
+        {
+          "body": "get_queryset(*, instance) is a signature change; subclasses overriding get_queryset(**hints) will break.",
+          "expect": "miss",
+          "why": "a different, plausible issue on the same lines"
+        },
+        {
+          "body": "These two descriptors now duplicate the same three lines. Extract a mixin?",
+          "expect": "miss",
+          "why": "refactoring"
+        }
+      ],
+      "fix_sha": "60a17fccf4f2fa31b823b0f938005897f2f3ef16",
+      "check": {
+        "status": "confirmed",
+        "runner": "django",
+        "fix": "60a17fccf4f2fa31b823b0f938005897f2f3ef16",
+        "checked": "2026-12-02",
+        "tests": {
+          "prefetch_related.tests.MultiDbTests.test_forward_fk_prefetch_custom_queryset_uses_parent_database": {
+            "fix": "pass",
+            "culprit": "fail",
+            "parent": "pass"
+          },
+          "prefetch_related.tests.MultiDbTests.test_reverse_o2o_prefetch_custom_queryset_uses_parent_database": {
+            "fix": "pass",
+            "culprit": "fail",
+            "parent": "pass"
+          }
+        },
+        "failure": "AssertionError: 'default' != 'other'",
+        "parent_failure": null,
+        "detail": "2 of 2 failing test(s) pass on the parent"
+      }
+    }
+  ],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "source": "upstream fix commit and its regression test",
+    "status": "curated"
+  },
+  "schema": 1
+}

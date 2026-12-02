@@ -1,0 +1,109 @@
+{
+  "id": "django-087bb9e8",
+  "kind": "defect",
+  "repo": "https://github.com/django/django",
+  "base_sha": "6c2436fa8671cd41c6a5841493142308cd9541c8",
+  "head_sha": "087bb9e8f3478d53f12b1737af865992af17c5f2",
+  "title": "Refs #36644 -- Applied default ordering after union().",
+  "body": "",
+  "language": "python",
+  "head_date": "2026-02-06",
+  "stats": {
+    "files": 2,
+    "code_files": 1,
+    "additions": 10,
+    "deletions": 0,
+    "code_additions": 1,
+    "code_deletions": 0
+  },
+  "evidence": {
+    "fix_sha": "10b25774fabaed05fd400968ba6a01b15318bdea",
+    "fix_subject": "Fixed #37505 -- Fixed crash when combining querysets with Meta.ordering referencing related fields.",
+    "fix_date": "2026-11-23",
+    "quote": "Regression in 087bb9e8f3478d53f12b1737af865992af17c5f2.",
+    "pattern": "regression-in-sha",
+    "ticket": "https://code.djangoproject.com/ticket/37505",
+    "days_to_fix": 289
+  },
+  "defects": [
+    {
+      "id": "d1",
+      "summary": "Re-enabling default ordering on combined queries applies the model's Meta.ordering after union()/intersection()/difference(). When that ordering refers to a related field, the ordering column has to be added to a query with no explicit selection and compiling it crashes.",
+      "severity": "high",
+      "category": "unhandled-input",
+      "locations": [
+        {
+          "path": "django/db/models/query.py",
+          "start": 1682,
+          "end": 1682
+        }
+      ],
+      "anchor": "curated",
+      "rubric": {
+        "must": [
+          [
+            "Meta\\.ordering",
+            "default ordering",
+            "default_ordering",
+            "model'?s?(?: default)? ordering"
+          ],
+          [
+            "related",
+            "relation",
+            "foreign",
+            "\\bjoin",
+            "\\w__\\w"
+          ],
+          [
+            "crash|error|rais|fail|break|exception|blow",
+            "invalid",
+            "not (?:be )?(?:supported|allowed)"
+          ]
+        ],
+        "min_groups": null
+      },
+      "probes": [
+        {
+          "body": "Enabling default_ordering here means a model's Meta.ordering gets applied to the union. If that ordering spans a relation (e.g. ordering = ['author__name']) the ORDER BY needs a joined column that the combined query does not select, and compiling it will error out.",
+          "expect": "hit"
+        },
+        {
+          "body": "With default ordering active, a values_list() union over a model whose Meta.ordering names a column that is not selected now raises DatabaseError: ORDER BY term does not match any column in the result set.",
+          "expect": "miss",
+          "why": "a real regression from the same line (reproduced), but not the one upstream fixed; found in adjudication"
+        },
+        {
+          "body": "Setting default_ordering = True straight after clear_ordering(force=True) looks redundant; could you add a comment explaining why both are needed?",
+          "expect": "miss",
+          "why": "asks for a comment"
+        }
+      ],
+      "fix_sha": "10b25774fabaed05fd400968ba6a01b15318bdea",
+      "check": {
+        "status": "skipped",
+        "runner": "django",
+        "fix": "10b25774fabaed05fd400968ba6a01b15318bdea",
+        "checked": "2026-12-02",
+        "tests": {
+          "queries.test_qs_combinators.QuerySetSetOperationTests.test_combined_default_ordering_by_related_fields": {
+            "fix": "skip",
+            "culprit": null,
+            "parent": null
+          }
+        },
+        "failure": null,
+        "parent_failure": null,
+        "detail": "every test was skipped on the fix here (skipped: Database doesn't support feature(s): supports_select_difference, supports_select_intersection, supports_slicing_ordering_in_compound)"
+      }
+    }
+  ],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "source": "upstream fix commit and its regression test",
+    "notes": [
+      "d1 label check: skipped: the test needs compound-query features SQLite lacks. Reproduced by hand on SQLite instead: a union of a model whose Meta.ordering spans a relation raises TypeError on the change and returns rows on its parent."
+    ],
+    "status": "curated"
+  },
+  "schema": 1
+}

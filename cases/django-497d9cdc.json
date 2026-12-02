@@ -1,0 +1,28 @@
+{
+  "id": "django-497d9cdc",
+  "kind": "control",
+  "repo": "https://github.com/django/django",
+  "base_sha": "bbc6818bc12f14c1764a7eb68556018195f56b59",
+  "head_sha": "497d9cdc67f0bdae929fcde677b5f441e94a6c8b",
+  "title": "Fixed #36951 -- Removed empty exc_info from log_task_finished signal handler.",
+  "body": "Before, if no exception occurred, \"None Type: None\" was logged.",
+  "language": "python",
+  "head_date": "2026-02-25",
+  "stats": {
+    "files": 3,
+    "code_files": 1,
+    "additions": 15,
+    "deletions": 2,
+    "code_additions": 3,
+    "code_deletions": 2
+  },
+  "evidence": null,
+  "defects": [],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "status": "auto",
+    "matched_to": "django-0eec2a16",
+    "survival_checked_at": "2f3b1ef1235c500019a1dc6de44cc15b1389fd53"
+  },
+  "schema": 1
+}

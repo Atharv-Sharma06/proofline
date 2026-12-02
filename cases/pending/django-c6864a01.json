@@ -1,0 +1,55 @@
+{
+  "id": "django-c6864a01",
+  "kind": "defect",
+  "repo": "https://github.com/django/django",
+  "base_sha": "16bd4964dfd75759cb3ec0c786e1b5dcc8296fd9",
+  "head_sha": "c6864a01b25591d3a709da8071413b69c9e35341",
+  "title": "Fixed #28791 -- Allowed commands that don't require settings to work if the DJANGO_SETTINGS_MODULE doesn't exist.",
+  "body": "",
+  "language": "python",
+  "head_date": "2017-12-07",
+  "stats": {
+    "files": 2,
+    "code_files": 1,
+    "additions": 12,
+    "deletions": 0,
+    "code_additions": 2,
+    "code_deletions": 0
+  },
+  "evidence": {
+    "fix_sha": "537c6df3e641ebc21e9da76c86aea4d36e6a32e2",
+    "fix_subject": "Fixed #32915 -- Suppressed fewer ImportErrors in management commands.",
+    "fix_date": "2026-07-16",
+    "quote": "Regression in c6864a01b25591d3a709da8071413b69c9e35341, which added support for some commands (e.g.",
+    "pattern": "regression-in-sha",
+    "ticket": "https://code.djangoproject.com/ticket/32915",
+    "days_to_fix": 3142
+  },
+  "defects": [
+    {
+      "id": "d1",
+      "summary": "Fixed #32915 -- Suppressed fewer ImportErrors in management commands.",
+      "severity": "medium",
+      "category": "uncurated",
+      "locations": [
+        {
+          "path": "django/core/management/__init__.py",
+          "start": 320,
+          "end": 321
+        }
+      ],
+      "anchor": "culprit-lines",
+      "rubric": {
+        "must": [],
+        "min_groups": null
+      },
+      "probes": []
+    }
+  ],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "status": "pending",
+    "reason": "The label is not fresh. The fix landed in 2026 but closes ticket #32915, opened years earlier, so the bug has been public for long enough to be in any model's training data."
+  },
+  "schema": 1
+}

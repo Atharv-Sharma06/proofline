@@ -1,0 +1,120 @@
+{
+  "id": "django-9b8e4c6d",
+  "kind": "defect",
+  "repo": "https://github.com/django/django",
+  "base_sha": "66fed37ecb78daf0a50e95151a752b5760293514",
+  "head_sha": "9b8e4c6d7d47f7b2e96817ba334e9fd53c10a0df",
+  "title": "Refs #36689 -- Serialized JSONIn rhs parameters wrapped in Value expressions.",
+  "body": "",
+  "language": "python",
+  "head_date": "2025-12-10",
+  "stats": {
+    "files": 2,
+    "code_files": 1,
+    "additions": 4,
+    "deletions": 4,
+    "code_additions": 3,
+    "code_deletions": 4
+  },
+  "evidence": {
+    "fix_sha": "1b4d021b6525bff6439b9d3b8d5388a1a1906ecd",
+    "fix_subject": "Fixed #37403 -- Fixed JSONField __in crash on SQLite with Value(None) expressions.",
+    "fix_date": "2026-10-08",
+    "quote": "Regression in 9b8e4c6d7d47f7b2e96817ba334e9fd53c10a0df.",
+    "pattern": "regression-in-sha",
+    "ticket": "https://code.djangoproject.com/ticket/37403",
+    "days_to_fix": 301
+  },
+  "defects": [
+    {
+      "id": "d1",
+      "summary": "Every Value() on the right-hand side of a JSONField `__in` lookup is now treated as an already JSON-serialised parameter and wrapped in JSON_EXTRACT()/JSON_VALUE(). That only holds for Value(..., output_field=JSONField()). A bare Value('text'), Value(1), Value(True) or Value(None) has a non-JSON output field, so on backends without a native JSON type the raw primitive is handed to the JSON function and the lookup crashes or never matches.",
+      "severity": "high",
+      "category": "wrong-assumption",
+      "locations": [
+        {
+          "path": "django/db/models/fields/json.py",
+          "start": 432,
+          "end": 436
+        }
+      ],
+      "anchor": "curated",
+      "rubric": {
+        "must": [
+          [
+            "\\bValue\\b"
+          ],
+          [
+            "output_field",
+            "not (?:a |be |valid )?JSON",
+            "non.JSON",
+            "primitive",
+            "plain (?:string|str|value)",
+            "raw (?:string|str|value|primitive)",
+            "already (?:be )?(?:JSON|serial|encoded)",
+            "serializ",
+            "json.encod",
+            "CharField",
+            "Value\\((?:None|True|1|['\\\"])"
+          ],
+          [
+            "crash|error|rais|fail|break|exception|blow",
+            "wrong",
+            "incorrect",
+            "invalid",
+            "malformed",
+            "not match",
+            "never match",
+            "mismatch"
+          ]
+        ],
+        "min_groups": null
+      },
+      "probes": [
+        {
+          "body": "isinstance(param, expressions.Value) is being used as a proxy for 'this parameter is already JSON text'. That is only true when the Value carries a JSONField output_field. For Value('foo') the compiled param is the plain string, and wrapping it in JSON_EXTRACT will error or never match on SQLite and MySQL.",
+          "expect": "hit"
+        },
+        {
+          "body": "has_native_json_field is False for Oracle as well. Has this been run against Oracle?",
+          "expect": "miss",
+          "why": "question"
+        },
+        {
+          "body": "Value has as_sql, so the first half of this condition can never be true for it. Please add a comment.",
+          "expect": "miss",
+          "why": "asks for a comment"
+        }
+      ],
+      "fix_sha": "1b4d021b6525bff6439b9d3b8d5388a1a1906ecd",
+      "check": {
+        "status": "confirmed",
+        "runner": "django",
+        "fix": "1b4d021b6525bff6439b9d3b8d5388a1a1906ecd",
+        "checked": "2026-12-02",
+        "tests": {
+          "model_fields.test_jsonfield.TestQuerying.test_in_value_explicit_output_field": {
+            "fix": "pass",
+            "culprit": "error",
+            "parent": "pass"
+          }
+        },
+        "failure": "django.db.utils.OperationalError: malformed JSON <- sqlite3.OperationalError: malformed JSON",
+        "parent_failure": null,
+        "detail": "1 of 1 failing test(s) pass on the parent"
+      }
+    }
+  ],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "also_fixed_by": [
+      "fabce94374e166e80e2643db8b85d1e3442427bf"
+    ],
+    "source": "upstream fix commit and its regression test",
+    "merged_defects": [
+      "d2"
+    ],
+    "status": "curated"
+  },
+  "schema": 1
+}

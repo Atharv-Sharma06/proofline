@@ -1,0 +1,28 @@
+{
+  "id": "django-b67a36ec",
+  "kind": "control",
+  "repo": "https://github.com/django/django",
+  "base_sha": "748551fea0b4e37231203a063356572a47e09efb",
+  "head_sha": "b67a36ec6f5895f3fa6147264bae55cb014fa2a7",
+  "title": "Fixed #36543 -- Fixed time formats for fr_CA.",
+  "body": "Thanks Chris Anderson for the report.",
+  "language": "python",
+  "head_date": "2025-09-23",
+  "stats": {
+    "files": 2,
+    "code_files": 1,
+    "additions": 24,
+    "deletions": 3,
+    "code_additions": 3,
+    "code_deletions": 3
+  },
+  "evidence": null,
+  "defects": [],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "status": "auto",
+    "matched_to": "django-9b8e4c6d",
+    "survival_checked_at": "2f3b1ef1235c500019a1dc6de44cc15b1389fd53"
+  },
+  "schema": 1
+}

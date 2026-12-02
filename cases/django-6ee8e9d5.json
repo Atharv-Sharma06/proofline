@@ -1,0 +1,28 @@
+{
+  "id": "django-6ee8e9d5",
+  "kind": "control",
+  "repo": "https://github.com/django/django",
+  "base_sha": "9cc5c87ffb989991524ee4eb91a435d2296ded2b",
+  "head_sha": "6ee8e9d56c17eb0014e73189950a9e8de2a8ec0e",
+  "title": "Fixed #36508 -- Interpreted __iexact=None on KeyTransforms as __exact=None.",
+  "body": "Thanks Jacob Walls for the report.",
+  "language": "python",
+  "head_date": "2025-12-22",
+  "stats": {
+    "files": 3,
+    "code_files": 1,
+    "additions": 24,
+    "deletions": 1,
+    "code_additions": 13,
+    "code_deletions": 1
+  },
+  "evidence": null,
+  "defects": [],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "status": "auto",
+    "matched_to": "django-7d9aab8d",
+    "survival_checked_at": "2f3b1ef1235c500019a1dc6de44cc15b1389fd53"
+  },
+  "schema": 1
+}

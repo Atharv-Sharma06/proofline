@@ -1,0 +1,28 @@
+{
+  "id": "django-2c99fbcf",
+  "kind": "control",
+  "repo": "https://github.com/django/django",
+  "base_sha": "80cc9994d178d4afff0c85f9be8393bcedfd2687",
+  "head_sha": "2c99fbcf95f07eaff0bf9673af7c82d07353df8f",
+  "title": "Fixed #36368 -- Prevented duplicate locale paths and write_po_file calls in makemessages.",
+  "body": "",
+  "language": "python",
+  "head_date": "2025-08-12",
+  "stats": {
+    "files": 3,
+    "code_files": 1,
+    "additions": 89,
+    "deletions": 6,
+    "code_additions": 11,
+    "code_deletions": 5
+  },
+  "evidence": null,
+  "defects": [],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "status": "auto",
+    "matched_to": "django-bdbda29c",
+    "survival_checked_at": "2f3b1ef1235c500019a1dc6de44cc15b1389fd53"
+  },
+  "schema": 1
+}

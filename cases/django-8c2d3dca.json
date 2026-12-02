@@ -1,0 +1,28 @@
+{
+  "id": "django-8c2d3dca",
+  "kind": "control",
+  "repo": "https://github.com/django/django",
+  "base_sha": "4bbc27c8686f10f9556cef02dbfa9f5157fbcf56",
+  "head_sha": "8c2d3dca633629effad17ccc98730234f740d03f",
+  "title": "Fixed #37110 -- Fixed time zone validation when missing zone directory.",
+  "body": "On Unix systems that lack time zone information stored at\n`/usr/share/zoneinfo`, time zones couldn't be validated.\n\nPython's `zoneinfo` module was introduced in Python 3.9, meaning all\nmodern Django versions should support it's use.",
+  "language": "python",
+  "head_date": "2026-06-04",
+  "stats": {
+    "files": 2,
+    "code_files": 1,
+    "additions": 5,
+    "deletions": 6,
+    "code_additions": 4,
+    "code_deletions": 6
+  },
+  "evidence": null,
+  "defects": [],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "status": "auto",
+    "matched_to": "django-4b2b4bf0",
+    "survival_checked_at": "2f3b1ef1235c500019a1dc6de44cc15b1389fd53"
+  },
+  "schema": 1
+}

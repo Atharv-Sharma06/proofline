@@ -1,0 +1,28 @@
+{
+  "id": "django-61a62be3",
+  "kind": "control",
+  "repo": "https://github.com/django/django",
+  "base_sha": "63c56cda133a85a158502891c40465bc0331d3d9",
+  "head_sha": "61a62be313e395ce1265132bfc99f51476fb3c95",
+  "title": "Fixed #37057 -- Adjusted UniqueConstraint handling of UNKNOWN condition.",
+  "body": "When we adjusted UNKNOWN handling for CheckConstraint in refs #33996 we assumed\nthat all usage of Q.check would benefit from this approach.\n\nHowever while CHECK constraints enforcement do ignore conditions involving NULL\nthat resolve to UNKNOWN it's not the case for other type of constraints such as\nUNIQUE ones.\n\nGiven how UNKNOWN should be treated depends on the callers context it appears\nthat a better strategy for COALESCE wrapping is to force them to apply it if\nnecessary.\n\nThanks Drew Shapiro for the report.",
+  "language": "python",
+  "head_date": "2026-04-22",
+  "stats": {
+    "files": 3,
+    "code_files": 2,
+    "additions": 22,
+    "deletions": 7,
+    "code_additions": 9,
+    "code_deletions": 7
+  },
+  "evidence": null,
+  "defects": [],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "status": "auto",
+    "matched_to": "django-8096b525",
+    "survival_checked_at": "2f3b1ef1235c500019a1dc6de44cc15b1389fd53"
+  },
+  "schema": 1
+}

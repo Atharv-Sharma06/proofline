@@ -1,0 +1,64 @@
+{
+  "commits_scanned": 456,
+  "attributions": 30,
+  "skipped": {
+    "culprit-too-many-files": 4,
+    "culprit-no-product-code": 2,
+    "fix-touches-no-product-code": 1
+  },
+  "emitted": [
+    "django-0804aed3",
+    "django-087bb9e8",
+    "django-0c634de4",
+    "django-0eec2a16",
+    "django-1a9fba7a",
+    "django-4b2b4bf0",
+    "django-4cecf303",
+    "django-5d911f2d",
+    "django-65ad4ade",
+    "django-71426673",
+    "django-78fac1b0",
+    "django-7b54ddd5",
+    "django-7d9aab8d",
+    "django-7ff7fcc0",
+    "django-8096b525",
+    "django-821619aa",
+    "django-856c9153",
+    "django-9b8e4c6d",
+    "django-a2348c85",
+    "django-bdbda29c",
+    "django-c6864a01"
+  ],
+  "controls": [
+    "django-3ca621a3",
+    "django-caf90a97",
+    "django-e4372f1b",
+    "django-497d9cdc",
+    "django-05ba1a92",
+    "django-8c2d3dca",
+    "django-cc0f6c4f",
+    "django-5a89e341",
+    "django-b7c9c881",
+    "django-3b161e60",
+    "django-5dfb6586",
+    "django-5b51e6f7",
+    "django-6ee8e9d5",
+    "django-953c2380",
+    "django-61a62be3",
+    "django-3a720d0d",
+    "django-0f75f8f1",
+    "django-b67a36ec",
+    "django-aad47fe1",
+    "django-2c99fbcf",
+    "django-ea303dee"
+  ],
+  "attribution_rate": {
+    "changes": 530,
+    "blamed": 44,
+    "rate": 0.0830188679245283,
+    "window": [
+      "2025-01-01",
+      "2025-12-31"
+    ]
+  }
+}

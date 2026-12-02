@@ -1,0 +1,28 @@
+{
+  "id": "django-caf90a97",
+  "kind": "control",
+  "repo": "https://github.com/django/django",
+  "base_sha": "33bfc66add643f49d466c5a646989ad91677753d",
+  "head_sha": "caf90a971f09323775ed0cacf94eadaf39d040e0",
+  "title": "Fixed CVE-2026-3902 -- Ignored headers with underscores in ASGIRequest.",
+  "body": "Thanks Tarek Nakkouch for the report and Jake Howard and Natalia Bidart\nfor reviews.",
+  "language": "python",
+  "head_date": "2026-04-07",
+  "stats": {
+    "files": 6,
+    "code_files": 1,
+    "additions": 78,
+    "deletions": 1,
+    "code_additions": 3,
+    "code_deletions": 0
+  },
+  "evidence": null,
+  "defects": [],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "status": "auto",
+    "matched_to": "django-087bb9e8",
+    "survival_checked_at": "2f3b1ef1235c500019a1dc6de44cc15b1389fd53"
+  },
+  "schema": 1
+}

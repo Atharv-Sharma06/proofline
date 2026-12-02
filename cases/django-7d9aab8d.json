@@ -1,0 +1,110 @@
+{
+  "id": "django-7d9aab8d",
+  "kind": "defect",
+  "repo": "https://github.com/django/django",
+  "base_sha": "77b4ecbd53635b94d3685d16af9e8b2f96cf952c",
+  "head_sha": "7d9aab8da0a06787d649762a702e1a518d843a63",
+  "title": "Refs #36260 -- Moved _is_pk_set checks into _prepare_for_bulk_create().",
+  "body": "To avoid looping over objs twice.",
+  "language": "python",
+  "head_date": "2025-03-26",
+  "stats": {
+    "files": 1,
+    "code_files": 1,
+    "additions": 13,
+    "deletions": 8,
+    "code_additions": 13,
+    "code_deletions": 8
+  },
+  "evidence": {
+    "fix_sha": "c9ff757a55392b1f50968eb89fe775f6155168d8",
+    "fix_subject": "Fixed #37234 -- Fixed bulk_create() for late-saved related primary keys.",
+    "fix_date": "2026-07-29",
+    "quote": "Regression in 7d9aab8da0a06787d649762a702e1a518d843a63.",
+    "pattern": "regression-in-sha",
+    "ticket": "https://code.djangoproject.com/ticket/37234",
+    "days_to_fix": 490
+  },
+  "defects": [
+    {
+      "id": "d1",
+      "summary": "Objects are now split into with-pk and without-pk lists before _prepare_related_fields_for_save() runs. That call is what copies a just-saved related object's key onto the instance, so an object whose primary key is a relation to a late-saved instance is still pk-less when partitioned and lands in the wrong list; bulk_create() then fails on backends that return rows from bulk inserts.",
+      "severity": "high",
+      "category": "order-of-operations",
+      "locations": [
+        {
+          "path": "django/db/models/query.py",
+          "start": 673,
+          "end": 686
+        }
+      ],
+      "anchor": "curated",
+      "rubric": {
+        "must": [
+          [
+            "_prepare_related_fields_for_save",
+            "related (?:field|object|instance)",
+            "prepar\\w* .{0,20}related"
+          ],
+          [
+            "before",
+            "after",
+            "order",
+            "too late",
+            "earlier",
+            "first",
+            "moved",
+            "prior",
+            "by the time",
+            "not yet"
+          ],
+          [
+            "\\bpk\\b",
+            "primary key",
+            "_is_pk_set"
+          ]
+        ],
+        "min_groups": null
+      },
+      "probes": [
+        {
+          "body": "The pk checks now happen before _prepare_related_fields_for_save has run. For a model whose primary key is a OneToOne to an object that was saved after assignment, obj.pk is still None at this point, so it gets classified as 'without pk' even though it has one once the related fields are synced.",
+          "expect": "hit"
+        },
+        {
+          "body": "objs_with_pk and objs_without_pk could be built with a small partition helper.",
+          "expect": "miss",
+          "why": "refactoring"
+        },
+        {
+          "body": "Is DatabaseDefault imported at module level? I don't see it in this diff.",
+          "expect": "miss",
+          "why": "question"
+        }
+      ],
+      "fix_sha": "c9ff757a55392b1f50968eb89fe775f6155168d8",
+      "check": {
+        "status": "confirmed",
+        "runner": "django",
+        "fix": "c9ff757a55392b1f50968eb89fe775f6155168d8",
+        "checked": "2026-12-02",
+        "tests": {
+          "bulk_create.tests.BulkCreateTests.test_pk_from_related_instance_saved_after_init": {
+            "fix": "pass",
+            "culprit": "fail",
+            "parent": "pass"
+          }
+        },
+        "failure": "AssertionError",
+        "parent_failure": null,
+        "detail": "1 of 1 failing test(s) pass on the parent"
+      }
+    }
+  ],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "source": "upstream fix commit and its regression test",
+    "status": "curated"
+  },
+  "schema": 1
+}

@@ -1,0 +1,223 @@
+{
+  "id": "django-65ad4ade",
+  "kind": "defect",
+  "repo": "https://github.com/django/django",
+  "base_sha": "2e47dde438d689199934bca0967152a3b0e8a95f",
+  "head_sha": "65ad4ade74dc9208b9d686a451cd6045df0c9c3a",
+  "title": "Refs #28900 -- Made SELECT respect the order specified by values(*selected).",
+  "body": "Previously the order was always extra_fields + model_fields + annotations with\nrespective local ordering inferred from the insertion order of *selected.\n\nThis commits introduces a new `Query.selected` propery that keeps tracks of the\nglobal select order as specified by on values assignment. This is crucial\nfeature to allow the combination of queries mixing annotations and table\nreferences.\n\nIt also allows the removal of the re-ordering shenanigans perform by\nValuesListIterable in order to re-map the tuples returned from the database\nbackend to the order specified by values_list() as they'll be in the right\norder at query compilation time.\n\nRefs #28553 as the initially reported issue that was only partially fixed\nfor annotations by d6b6e5d0fd4e6b6d0183b4cf6e4bd4f9afc7bf67.\n\nThanks Mariusz Felisiak and Sarah Boyce for review.",
+  "language": "python",
+  "head_date": "2024-07-03",
+  "stats": {
+    "files": 10,
+    "code_files": 3,
+    "additions": 125,
+    "deletions": 62,
+    "code_additions": 72,
+    "code_deletions": 57
+  },
+  "evidence": {
+    "fix_sha": "29d2c0ba4ec475d355f7a18a1a6ab47ddea4a7ca",
+    "fix_subject": "Fixed #37474 -- Fixed crash when cloning combined queries ordered by unselected fields.",
+    "fix_date": "2026-11-23",
+    "quote": "Regression in 65ad4ade74dc9208b9d686a451cd6045df0c9c3a.",
+    "pattern": "regression-in-sha",
+    "ticket": "https://code.djangoproject.com/ticket/37474",
+    "days_to_fix": 873
+  },
+  "defects": [
+    {
+      "id": "d1",
+      "summary": "Query gains a mutable `selected` dict, but Query.clone() is not updated to copy it, so a clone shares the dict with its source. Mutating it on one (for example when ordering a combined query by an unselected field adds a column) corrupts the other, and evaluating the cloned queryset crashes.",
+      "severity": "high",
+      "category": "shared-state",
+      "locations": [
+        {
+          "path": "django/db/models/sql/query.py",
+          "start": 269,
+          "end": 269
+        },
+        {
+          "path": "django/db/models/sql/query.py",
+          "start": 1202,
+          "end": 1203
+        },
+        {
+          "path": "django/db/models/sql/query.py",
+          "start": 2166,
+          "end": 2171
+        }
+      ],
+      "anchor": "curated",
+      "rubric": {
+        "must": [
+          [
+            "clone",
+            "_chain",
+            "\\bcop(?:y|ied|ies)\\b",
+            "chain\\(\\)"
+          ],
+          [
+            "selected"
+          ],
+          [
+            "shar",
+            "mutat",
+            "alias",
+            "same (?:dict|object)",
+            "not cop",
+            "isn'?t cop",
+            "never cop",
+            "shallow",
+            "leak",
+            "corrupt",
+            "both"
+          ]
+        ],
+        "min_groups": null
+      },
+      "probes": [
+        {
+          "body": "`selected` is a dict that now lives on Query, but clone() only copies the masks. The clone and the original end up pointing at the same dict, so mutating it on one (add_annotation does self.selected[alias] = alias) leaks into the other.",
+          "expect": "hit"
+        },
+        {
+          "body": "`selected` next to `values_select` is confusing naming; can we call it select_order?",
+          "expect": "miss",
+          "why": "naming"
+        },
+        {
+          "body": "selected = None as a class attribute is fine, but please document the value types it can hold.",
+          "expect": "miss",
+          "why": "docs"
+        }
+      ],
+      "fix_sha": "29d2c0ba4ec475d355f7a18a1a6ab47ddea4a7ca",
+      "check": {
+        "status": "confirmed",
+        "runner": "django",
+        "fix": "29d2c0ba4ec475d355f7a18a1a6ab47ddea4a7ca",
+        "checked": "2026-12-02",
+        "tests": {
+          "queries.test_qs_combinators.QuerySetSetOperationTests.test_order_by_unselected_field_cloned_values": {
+            "fix": "pass",
+            "culprit": "error",
+            "parent": "pass"
+          }
+        },
+        "failure": "IndexError: tuple index out of range",
+        "parent_failure": null,
+        "detail": "1 of 1 failing test(s) pass on the parent"
+      }
+    },
+    {
+      "id": "d2",
+      "summary": "When values() selects the same column twice through different lookup paths, each ordering term refers to its own select position, but PostgreSQL binds a DISTINCT ON expression to the first position it is selected at. distinct(*fields) on such a queryset fails with 'SELECT DISTINCT ON expressions must match initial ORDER BY expressions'.",
+      "severity": "medium",
+      "category": "sql-generation",
+      "locations": [
+        {
+          "path": "django/db/models/sql/compiler.py",
+          "start": 268,
+          "end": 291
+        }
+      ],
+      "anchor": "curated",
+      "rubric": {
+        "must": [
+          [
+            "distinct"
+          ],
+          [
+            "duplicat",
+            "twice",
+            "same (?:column|expression|field)",
+            "more than once",
+            "first position"
+          ],
+          [
+            "order",
+            "position",
+            "ordinal"
+          ]
+        ],
+        "min_groups": null
+      },
+      "probes": [
+        {
+          "body": "If the same column shows up twice in values() through two lookup paths, the ORDER BY built from per-position references won't line up with what DISTINCT ON expects, and Postgres will reject the query.",
+          "expect": "hit"
+        },
+        {
+          "body": "distinct() combined with values() deserves a test here.",
+          "expect": "miss",
+          "why": "test request"
+        }
+      ],
+      "fix_sha": "00dca6f097f443de7a24c04bc133f98c83c632aa",
+      "check": {
+        "status": "skipped",
+        "runner": "django",
+        "fix": "00dca6f097f443de7a24c04bc133f98c83c632aa",
+        "checked": "2026-12-02",
+        "tests": {
+          "distinct_on_fields.tests.DistinctOnTests.test_distinct_on_duplicated_selected_columns": {
+            "fix": "skip",
+            "culprit": null,
+            "parent": null
+          },
+          "distinct_on_fields.tests.DistinctOnTests.test_distinct_on_duplicated_selected_columns_descending": {
+            "fix": "skip",
+            "culprit": null,
+            "parent": null
+          },
+          "distinct_on_fields.tests.DistinctOnTests.test_distinct_on_duplicated_selected_foreign_key_columns": {
+            "fix": "skip",
+            "culprit": null,
+            "parent": null
+          },
+          "distinct_on_fields.tests.DistinctOnTests.test_distinct_on_duplicated_selected_transforms": {
+            "fix": "skip",
+            "culprit": null,
+            "parent": null
+          },
+          "distinct_on_fields.tests.DistinctOnTests.test_distinct_on_column_selected_by_annotation_first": {
+            "fix": "skip",
+            "culprit": null,
+            "parent": null
+          },
+          "distinct_on_fields.tests.DistinctOnTests.test_distinct_on_annotation_duplicating_selected_column": {
+            "fix": "skip",
+            "culprit": null,
+            "parent": null
+          },
+          "distinct_on_fields.tests.DistinctOnTests.test_distinct_on_duplicated_selected_columns_with_annotation": {
+            "fix": "skip",
+            "culprit": null,
+            "parent": null
+          },
+          "distinct_on_fields.tests.DistinctOnTests.test_distinct_on_duplicated_raw_sql_annotations": {
+            "fix": "skip",
+            "culprit": null,
+            "parent": null
+          }
+        },
+        "failure": null,
+        "parent_failure": null,
+        "detail": "every test was skipped on the fix here (skipped: Database doesn't support feature(s): can_distinct_on_fields)"
+      }
+    }
+  ],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "also_fixed_by": [
+      "00dca6f097f443de7a24c04bc133f98c83c632aa"
+    ],
+    "source": "upstream fix commit and its regression test",
+    "notes": [
+      "d2 label check: skipped: the test needs DISTINCT ON, which only PostgreSQL supports. Not checked here."
+    ],
+    "status": "curated"
+  },
+  "schema": 1
+}

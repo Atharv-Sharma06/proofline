@@ -1,0 +1,124 @@
+{
+  "id": "django-7ff7fcc0",
+  "kind": "defect",
+  "repo": "https://github.com/django/django",
+  "base_sha": "c88b304cc2d90fc37d3bd1f5f3829706fa6c13bc",
+  "head_sha": "7ff7fcc0508864a4bc39693128ace38b1e95a890",
+  "title": "Fixed CVE-2026-84429 -- Simplified parse_header_parameters by leveraging stdlib's Message.",
+  "body": "The `parse_header_parameters` function historically used Python's `cgi`\nmodule (now deprecated). In 34e2148fc725e7200050f74130d7523e3cd8507a,\nthe logic was inlined to work around this deprecation (#33173). Later,\nin d4d5427571b4bf3a21c902276c2a00215c2a37cc, the header parsing logic\nwas further cleaned up to align with multipartparser.py (#33697). It was\nthen replaced with Python's email.message.Message API in #35440, and\nreverted in #36520 over a performance concern on common headers.\n\nBut recently, a security report showed that `parse_header_parameters()`\nparsed header values in time quadratic in the number of separators\ninside a quoted parameter. Because the per-call length limit does not\nbound the combined size of a repeated header, an unauthenticated request\ncould consume excessive CPU, for example via the `Accept` header, which\nis parsed by `HttpRequest.accepted_types`.\n\nTherefore, this change restores the `email.message.Message` approach,\nwhich parses in linear time, while keeping the fast path for headers\nwithout parameters and continuing to reject invalid RFC 2231 encodings\n(#36991).\n\nThanks to Raphael Gaschignard for testing, and to Jake Howard,\nAdam Johnson, and Shai Berger for reviews. Thanks to Jisung Chae and\nPeter Thomassen for the security report.\n\nCo-authored-by: Khudyakov Artem <khudyak.artem@gmail.com>\nCo-authored-by: Ben Cail <bcail@crossway.org>",
+  "language": "python",
+  "head_date": "2026-10-06",
+  "stats": {
+    "files": 5,
+    "code_files": 1,
+    "additions": 91,
+    "deletions": 39,
+    "code_additions": 21,
+    "code_deletions": 37
+  },
+  "evidence": {
+    "fix_sha": "c896b3e536e55ca6cf55515b236ba11cfda072b0",
+    "fix_subject": "Fixed #37538, Refs CVE-2026-84429 -- Ignored unparsable media ranges in Accept headers.",
+    "fix_date": "2026-11-27",
+    "quote": "Regression in 7ff7fcc0508864a4bc39693128ace38b1e95a890.",
+    "pattern": "regression-in-sha",
+    "ticket": "https://code.djangoproject.com/ticket/37538",
+    "days_to_fix": 51
+  },
+  "defects": [
+    {
+      "id": "d1",
+      "summary": "The rewritten parse_header_parameters() raises ValueError for input the old parser accepted: any RFC 2231 extended parameter naming an unknown charset now fails codecs.lookup() even when nothing needs decoding. HttpRequest.accepted_types runs the client's Accept header through this parser without catching ValueError, so a crafted Accept header makes request.accepts() and get_preferred_type() raise and the request ends in a server error.",
+      "severity": "high",
+      "category": "unhandled-exception",
+      "locations": [
+        {
+          "path": "django/utils/http.py",
+          "start": 367,
+          "end": 386
+        }
+      ],
+      "anchor": "curated",
+      "rubric": {
+        "must": [
+          [
+            "ValueError",
+            "rais",
+            "exception",
+            "LookupError",
+            "throw"
+          ],
+          [
+            "\\baccept",
+            "MediaType",
+            "client",
+            "\\b500\\b",
+            "server error",
+            "unhandled",
+            "uncaught",
+            "not caught",
+            "don'?t catch",
+            "doesn'?t catch",
+            "propagat",
+            "untrusted",
+            "attacker"
+          ],
+          [
+            "charset",
+            "encoding",
+            "codecs\\.lookup",
+            "RFC ?2231",
+            "previously",
+            "old (?:parser|code|implementation)",
+            "used to",
+            "stricter",
+            "more cases"
+          ]
+        ],
+        "min_groups": null
+      },
+      "probes": [
+        {
+          "body": "This now raises ValueError whenever the charset in an extended parameter isn't a known codec, even if the value has no escapes to decode. Accept header parsing (MediaType via request.accepted_types) calls this on client-supplied data and doesn't catch it, so `Accept: text/plain; a*=bogus''v` becomes a 500.",
+          "expect": "hit"
+        },
+        {
+          "body": "collapse_rfc2231_value falls back to us-ascii for unknown charsets, so it is good that those are filtered first.",
+          "expect": "miss",
+          "why": "agrees with the change"
+        },
+        {
+          "body": "Building a Message per header may be slower than the hand-rolled parser. Any benchmarks?",
+          "expect": "miss",
+          "why": "performance"
+        }
+      ],
+      "fix_sha": "c896b3e536e55ca6cf55515b236ba11cfda072b0",
+      "check": {
+        "status": "different-failure",
+        "runner": "django",
+        "fix": "c896b3e536e55ca6cf55515b236ba11cfda072b0",
+        "checked": "2026-12-02",
+        "tests": {
+          "requests_tests.test_accept_header.AcceptHeaderTests.test_unparsable_media_ranges_ignored": {
+            "fix": "pass",
+            "culprit": "error",
+            "parent": "fail"
+          }
+        },
+        "failure": "ValueError: Invalid encoding 'x-no-such-charset' for RFC 2231 param. <- LookupError: unknown encoding: x-no-such-charset",
+        "parent_failure": "AssertionError: Lists differ: ['text/plain; a=v', 'text/html; q=0.5'] != ['text/html; q=0.5']",
+        "detail": "fails on the parent too, but with a different error; compare the change's failure with the label"
+      }
+    }
+  ],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "source": "upstream fix commit and its regression test",
+    "notes": [
+      "d1 label check: different-failure, consistent with the label. On the parent the parameter with an unknown charset is accepted and kept, so the test's expectation that it is dropped fails. On the change parsing raises ValueError: Invalid encoding, as labelled."
+    ],
+    "status": "curated"
+  },
+  "schema": 1
+}

@@ -1,0 +1,131 @@
+{
+  "id": "django-78fac1b0",
+  "kind": "defect",
+  "repo": "https://github.com/django/django",
+  "base_sha": "e709301000edddc48ebfe9535e2e2177d3bcedb1",
+  "head_sha": "78fac1b0473ed8960ecd2a30aca4fa8420d150b8",
+  "title": "Fixed #36226 -- Accepted str or bytes for password and salt in password hashers.",
+  "body": "Co-authored-by: Screamadelica <1621456391@sjtu.edu.cn>",
+  "language": "python",
+  "head_date": "2025-07-22",
+  "stats": {
+    "files": 3,
+    "code_files": 1,
+    "additions": 63,
+    "deletions": 7,
+    "code_additions": 13,
+    "code_deletions": 7
+  },
+  "evidence": {
+    "fix_sha": "356e5b0f5ddb473eec3ed96d8ad9a37f3f8585eb",
+    "fix_subject": "Fixed #37184 -- Allowed non-UTF-8 bytes passwords in the PBKDF2 and MD5 password hashers.",
+    "fix_date": "2026-06-26",
+    "quote": "Regression in 78fac1b0473ed8960ecd2a30aca4fa8420d150b8.",
+    "pattern": "regression-in-sha",
+    "ticket": "https://code.djangoproject.com/ticket/37184",
+    "days_to_fix": 339
+  },
+  "defects": [
+    {
+      "id": "d1",
+      "summary": "encode() now runs force_str() on the password. A bytes password that is not valid UTF-8, which is legal input for the PBKDF2 and MD5 hashers, raises UnicodeDecodeError instead of being hashed.",
+      "severity": "high",
+      "category": "encoding",
+      "locations": [
+        {
+          "path": "django/contrib/auth/hashers.py",
+          "start": 328,
+          "end": 328
+        },
+        {
+          "path": "django/contrib/auth/hashers.py",
+          "start": 662,
+          "end": 664
+        }
+      ],
+      "anchor": "curated",
+      "rubric": {
+        "must": [
+          [
+            "force_str",
+            "decod",
+            "\\bstr\\(",
+            "to (?:a )?str\\b",
+            "as text"
+          ],
+          [
+            "non.?UTF",
+            "invalid UTF",
+            "not (?:be )?valid UTF",
+            "valid UTF",
+            "arbitrary bytes",
+            "binary",
+            "raw bytes",
+            "bytes password",
+            "password.{0,20}bytes",
+            "bytes.{0,40}UTF"
+          ],
+          [
+            "crash|error|rais|fail|break|exception|blow",
+            "UnicodeDecodeError",
+            "corrupt",
+            "lossy"
+          ]
+        ],
+        "min_groups": null
+      },
+      "probes": [
+        {
+          "body": "force_str(password) will try to decode bytes as UTF-8. Passwords supplied as raw bytes don't have to be valid UTF-8, so this turns a previously hashable value into a UnicodeDecodeError.",
+          "expect": "hit"
+        },
+        {
+          "body": "force_str on the salt is unnecessary, salts are always ASCII.",
+          "expect": "miss",
+          "why": "partly true, not the defect"
+        },
+        {
+          "body": "MD5PasswordHasher should not exist at all; MD5 is broken for password storage.",
+          "expect": "miss",
+          "why": "out of scope"
+        }
+      ],
+      "fix_sha": "356e5b0f5ddb473eec3ed96d8ad9a37f3f8585eb",
+      "check": {
+        "status": "different-failure",
+        "runner": "django",
+        "fix": "356e5b0f5ddb473eec3ed96d8ad9a37f3f8585eb",
+        "checked": "2026-12-02",
+        "tests": {
+          "auth_tests.test_hashers.TestUtilsHashPass.test_password_and_salt_in_str_and_bytes": {
+            "fix": "pass",
+            "culprit": "error",
+            "parent": "error"
+          },
+          "auth_tests.test_hashers.TestUtilsHashPass.test_password_and_salt_in_str_and_bytes_argon2": {
+            "fix": "skip",
+            "culprit": null,
+            "parent": null
+          },
+          "auth_tests.test_hashers.TestUtilsHashPass.test_password_and_salt_in_str_and_bytes_bcrypt": {
+            "fix": "skip",
+            "culprit": null,
+            "parent": null
+          }
+        },
+        "failure": "django.utils.encoding.DjangoUnicodeDecodeError: 'utf-8' codec can't decode byte 0xc0 in position 10: invalid start byte. You passed in b'non-utf-8-\\xc0' (<class 'bytes'>)",
+        "parent_failure": "TypeError: can only concatenate str (not \"bytes\") to str",
+        "detail": "fails on the parent too, but with a different error; compare the change's failure with the label"
+      }
+    }
+  ],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "source": "upstream fix commit and its regression test",
+    "notes": [
+      "d1 label check: different-failure, consistent with the label. The parent did not accept bytes passwords at all (TypeError). The change added bytes support and fails on non-UTF-8 bytes with a decode error, as labelled."
+    ],
+    "status": "curated"
+  },
+  "schema": 1
+}

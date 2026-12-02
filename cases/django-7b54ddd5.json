@@ -1,0 +1,111 @@
+{
+  "id": "django-7b54ddd5",
+  "kind": "defect",
+  "repo": "https://github.com/django/django",
+  "base_sha": "9b8e4c6d7d47f7b2e96817ba334e9fd53c10a0df",
+  "head_sha": "7b54ddd5e64c96c641b70bb5f0e958a9e2035fb2",
+  "title": "Refs #36025 -- Made get_prep_lookup() pass output_field when wrapping direct values in Value.",
+  "body": "Previously, only strings were supplied with an output_field when wrapping\ndirect value iterable elements in Value expressions for ExpressionList. This\ncaused problems for __in lookups on JSONField when using expressions\nalongside direct values, as JSONField values can have different types which\nneed to be adapted by the field's get_db_prep_value().\n\nRefs #36689.\n\nThanks Jacob Walls for the review.",
+  "language": "python",
+  "head_date": "2025-12-10",
+  "stats": {
+    "files": 2,
+    "code_files": 1,
+    "additions": 36,
+    "deletions": 21,
+    "code_additions": 14,
+    "code_deletions": 19
+  },
+  "evidence": {
+    "fix_sha": "0751d5fed159fd9ff7edba522ece13c8c9d2a0d0",
+    "fix_subject": "Fixed #37311 -- Prevented consumption of rhs iterators in annotation lookups.",
+    "fix_date": "2026-09-02",
+    "quote": "Regression in 7b54ddd5e64c96c641b70bb5f0e958a9e2035fb2.",
+    "pattern": "regression-in-sha",
+    "ticket": "https://code.djangoproject.com/ticket/37311",
+    "days_to_fix": 265
+  },
+  "defects": [
+    {
+      "id": "d1",
+      "summary": "`any(... for value in self.rhs)` walks rhs before the real loop does. If rhs is a one-shot iterator or generator, any() consumes it, so the iteration that follows sees nothing (or only the remainder) and the lookup silently matches the wrong rows.",
+      "severity": "high",
+      "category": "iterator-exhaustion",
+      "locations": [
+        {
+          "path": "django/db/models/lookups.py",
+          "start": 290,
+          "end": 300
+        }
+      ],
+      "anchor": "curated",
+      "rubric": {
+        "must": [
+          [
+            "iterator",
+            "generator",
+            "one.shot",
+            "single.pass",
+            "single.use"
+          ],
+          [
+            "consum",
+            "exhaust",
+            "twice",
+            "second (?:time|pass|loop|iteration)",
+            "again",
+            "re.?iterat",
+            "nothing left",
+            "drain",
+            "empty"
+          ]
+        ],
+        "min_groups": null
+      },
+      "probes": [
+        {
+          "body": "self.rhs may be a generator. The any() call walks it to the end, so by the time we reach the for loop below there is nothing left and the IN list comes out empty.",
+          "expect": "hit"
+        },
+        {
+          "body": "hasattr(value, 'resolve_expression') is evaluated for every element; this could be slow for large IN lists.",
+          "expect": "miss",
+          "why": "performance"
+        },
+        {
+          "body": "What if rhs is an empty list? any() returns False and we fall through, which looks fine.",
+          "expect": "miss",
+          "why": "non-issue"
+        }
+      ],
+      "fix_sha": "0751d5fed159fd9ff7edba522ece13c8c9d2a0d0",
+      "check": {
+        "status": "confirmed",
+        "runner": "django",
+        "fix": "0751d5fed159fd9ff7edba522ece13c8c9d2a0d0",
+        "checked": "2026-12-02",
+        "tests": {
+          "lookup.tests.LookupTests.test_in_iterator_rhs": {
+            "fix": "pass",
+            "culprit": "fail",
+            "parent": "pass"
+          },
+          "lookup.tests.LookupTests.test_range_iterator_rhs": {
+            "fix": "pass",
+            "culprit": "error",
+            "parent": "pass"
+          }
+        },
+        "failure": "AssertionError: Element counts were not equal:",
+        "parent_failure": null,
+        "detail": "2 of 2 failing test(s) pass on the parent"
+      }
+    }
+  ],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "source": "upstream fix commit and its regression test",
+    "status": "curated"
+  },
+  "schema": 1
+}

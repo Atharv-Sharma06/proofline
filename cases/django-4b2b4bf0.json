@@ -1,0 +1,119 @@
+{
+  "id": "django-4b2b4bf0",
+  "kind": "defect",
+  "repo": "https://github.com/django/django",
+  "base_sha": "2e33abe57c37dce6ce5eff9e6cbaf47cdddcf1e3",
+  "head_sha": "4b2b4bf0ac2707dc9c4d51cabfa72168eaea95fe",
+  "title": "Fixed #36926 -- Made admin use boolean icons for related BooleanFields in list_display.",
+  "body": "When using related field lookups like 'parent__is_active' in list_display,\nthe admin now correctly detects if the final field is a BooleanField and\ndisplays boolean icons instead of 'True'/'False' text.\n\nModified lookup_field() in django/contrib/admin/utils.py to retrieve the\nfinal field from the path when traversing relations using LOOKUP_SEP (__),\nallowing display_for_field() to properly handle BooleanFields.",
+  "language": "python",
+  "head_date": "2026-03-18",
+  "stats": {
+    "files": 3,
+    "code_files": 1,
+    "additions": 34,
+    "deletions": 1,
+    "code_additions": 4,
+    "code_deletions": 1
+  },
+  "evidence": {
+    "fix_sha": "92470ad3742524902b29769d2c822dbe791630db",
+    "fix_subject": "Fixed #37230 -- Fixed a crash for second-degree relations in ModelAdmin.list_display.",
+    "fix_date": "2026-07-28",
+    "quote": "Regression in 4b2b4bf0ac2707dc9c4d51cabfa72168eaea95fe.",
+    "pattern": "regression-in-sha",
+    "ticket": "https://code.djangoproject.com/ticket/37230",
+    "days_to_fix": 132
+  },
+  "defects": [
+    {
+      "id": "d1",
+      "summary": "For a list_display path that crosses a relation, lookup_field() now returns the final field of the path. When that final hop is itself a relation (for example 'parent__parent' or 'site__parent'), the changelist treats it as a field of the row's own model and calls getattr(result, f.name) on the top-level object, which raises AttributeError or reads the wrong attribute. Two-level relation paths that rendered before now crash the changelist.",
+      "severity": "high",
+      "category": "unhandled-input",
+      "locations": [
+        {
+          "path": "django/contrib/admin/utils.py",
+          "start": 316,
+          "end": 318
+        }
+      ],
+      "anchor": "culprit-lines",
+      "rubric": {
+        "must": [
+          [
+            "ForeignKey",
+            "foreign key",
+            "\\bFK\\b",
+            "relation\\b",
+            "ManyToOneRel",
+            "remote_field",
+            "second.degree",
+            "two.(?:level|hop)",
+            "(?:last|final) hop"
+          ],
+          [
+            "getattr\\(result",
+            "top.level",
+            "row'?s? (?:own )?(?:object|model|instance)",
+            "wrong object",
+            "f\\.name",
+            "own model",
+            "root (?:object|model)",
+            "different model",
+            "not (?:from|on) the (?:related|resolved)"
+          ],
+          [
+            "crash|error|rais|fail|break|exception|blow",
+            "AttributeError",
+            "wrong (?:value|attribute|object)",
+            "incorrect"
+          ]
+        ],
+        "min_groups": null
+      },
+      "probes": [
+        {
+          "body": "Returning the last field of the path from lookup_field breaks paths that end in a relation. For list_display = ['parent__parent'], f is Child.parent, a ForeignKey, and the changelist then does getattr(result, f.name) on the row object itself rather than on the related object, which raises AttributeError or shows the wrong object.",
+          "expect": "hit"
+        },
+        {
+          "body": "get_fields_from_path only understands real model fields. A list_display entry like 'author__get_full_name', where the last part is a method or property, raises FieldDoesNotExist here and the changelist 500s.",
+          "expect": "miss",
+          "why": "this was the curator's first label; the admin system check (admin.E108) already rejects such entries"
+        },
+        {
+          "body": "This extra get_fields_from_path call runs for every row and every column. Could we cache it per changelist?",
+          "expect": "miss",
+          "why": "performance"
+        }
+      ],
+      "fix_sha": "92470ad3742524902b29769d2c822dbe791630db",
+      "check": {
+        "status": "confirmed",
+        "runner": "django",
+        "fix": "92470ad3742524902b29769d2c822dbe791630db",
+        "checked": "2026-12-02",
+        "tests": {
+          "admin_utils.tests.UtilsTests.test_values_from_lookup_field": {
+            "fix": "pass",
+            "culprit": "fail",
+            "parent": "pass"
+          }
+        },
+        "failure": "AssertionError: None != '-empty-'",
+        "parent_failure": null,
+        "detail": "1 of 1 failing test(s) pass on the parent"
+      }
+    }
+  ],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "source": "upstream fix commit and its regression test",
+    "notes": [
+      "Label corrected during adjudication of the pilot run. The first version described FieldDoesNotExist for paths ending in a method or property. A reviewer comment the rubric had not matched described a different failure; the upstream regression test (list_display 'site__parent') and the culprit's code confirm the reviewer was right and the label was wrong."
+    ],
+    "status": "curated"
+  },
+  "schema": 1
+}

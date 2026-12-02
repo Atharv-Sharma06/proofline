@@ -1,0 +1,28 @@
+{
+  "id": "django-ea303dee",
+  "kind": "control",
+  "repo": "https://github.com/django/django",
+  "base_sha": "06463d3c11b3ce132075283d5f9368a269d66343",
+  "head_sha": "ea303dee45f4b703b31f73ceb235f11742d3c518",
+  "title": "Fixed #37236 -- Allowed altering spatial indexes on RasterField.",
+  "body": "",
+  "language": "python",
+  "head_date": "2026-07-31",
+  "stats": {
+    "files": 3,
+    "code_files": 1,
+    "additions": 43,
+    "deletions": 3,
+    "code_additions": 3,
+    "code_deletions": 3
+  },
+  "evidence": null,
+  "defects": [],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "status": "auto",
+    "matched_to": "django-c6864a01",
+    "survival_checked_at": "2f3b1ef1235c500019a1dc6de44cc15b1389fd53"
+  },
+  "schema": 1
+}

@@ -1,0 +1,118 @@
+{
+  "id": "django-0eec2a16",
+  "kind": "defect",
+  "repo": "https://github.com/django/django",
+  "base_sha": "7e765a68598b2b798e49bf1f4b431a7bcac085a4",
+  "head_sha": "0eec2a163a4b2ea4e82c53ae1d7b71bf43ac911d",
+  "title": "Fixed #36724 -- Removed invalid \"for\" attribute on <legend> tags.",
+  "body": "",
+  "language": "python",
+  "head_date": "2025-11-13",
+  "stats": {
+    "files": 7,
+    "code_files": 1,
+    "additions": 52,
+    "deletions": 34,
+    "code_additions": 3,
+    "code_deletions": 1
+  },
+  "evidence": {
+    "fix_sha": "817df1c4d6d38f416460d7d9354d7deab9d35139",
+    "fix_subject": "Fixed #37463 -- Fixed attrs mutation in legend_tag().",
+    "fix_date": "2026-10-29",
+    "quote": "Regression in 0eec2a163a4b2ea4e82c53ae1d7b71bf43ac911d.",
+    "pattern": "regression-in-sha",
+    "ticket": "https://code.djangoproject.com/ticket/37463",
+    "days_to_fix": 349
+  },
+  "defects": [
+    {
+      "id": "d1",
+      "summary": "For a <legend> the caller's attrs dict is no longer copied: `attrs = attrs or {}` keeps the same object, and the later `attrs['class'] += ...` for required fields mutates the dict that was passed in, so the required CSS class accumulates across calls.",
+      "severity": "low",
+      "category": "state-mutation",
+      "locations": [
+        {
+          "path": "django/forms/boundfield.py",
+          "start": 195,
+          "end": 197
+        }
+      ],
+      "anchor": "curated",
+      "rubric": {
+        "must": [
+          [
+            "attrs",
+            "\\bdict",
+            "argument",
+            "parameter"
+          ],
+          [
+            "\\bcop(?:y|ied|ies|ying)\\b",
+            "same (?:dict|object)",
+            "own (?:dict|object)",
+            "in.place",
+            "attrs or \\{\\}",
+            "\\bshared\\b",
+            "alias",
+            "fresh (?:dict|copy)"
+          ],
+          [
+            "\\bclass\\b",
+            "required",
+            "accumul",
+            "twice",
+            "append",
+            "caller'?s (?:dict|object)",
+            "passed.in",
+            "dict(?:ionary)? (?:that was )?passed"
+          ]
+        ],
+        "min_groups": null
+      },
+      "probes": [
+        {
+          "body": "For the legend case attrs is no longer a fresh dict: `attrs or {}` returns the caller's own object, so the `attrs[\"class\"] += ...` a few lines down writes into the dictionary that was passed in. Calling legend_tag twice with the same attrs will append the required class twice.",
+          "expect": "hit"
+        },
+        {
+          "body": "The `for` attribute is still emitted for label tags; is that intended given the ticket is about legend?",
+          "expect": "miss",
+          "why": "question about intent"
+        },
+        {
+          "body": "attrs can be None here. Consider normalising it once at the top of the method.",
+          "expect": "miss",
+          "why": "refactoring suggestion"
+        }
+      ],
+      "fix_sha": "817df1c4d6d38f416460d7d9354d7deab9d35139",
+      "check": {
+        "status": "different-failure",
+        "runner": "django",
+        "fix": "817df1c4d6d38f416460d7d9354d7deab9d35139",
+        "checked": "2026-12-02",
+        "tests": {
+          "forms_tests.tests.test_forms.FormsTestCase.test_legend_has_required_css_class_multiple_render": {
+            "fix": "pass",
+            "culprit": "fail",
+            "parent": "fail"
+          }
+        },
+        "failure": "AssertionError: <legend class=\"foo required required\">",
+        "parent_failure": "AssertionError: <legend class=\"foo required\" for=\"id_field\">",
+        "detail": "fails on the parent too, but with a different error; compare the change's failure with the label"
+      }
+    }
+  ],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "source": "upstream fix commit and its regression test",
+    "notes": [
+      "Rubric tightened on 2026-12-02, after the pilot: the alarm calibration probe showed it accepted generic alarm text that only named the identifiers involved.",
+      "d1 label check: different-failure, consistent with the label. On the parent the test fails because the legend still carries a for attribute, which this change removed on purpose. On the change it fails with class=\"foo required required\", the accumulation the label describes."
+    ],
+    "status": "curated"
+  },
+  "schema": 1
+}

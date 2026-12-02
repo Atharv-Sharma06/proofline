@@ -1,0 +1,28 @@
+{
+  "id": "django-5dfb6586",
+  "kind": "control",
+  "repo": "https://github.com/django/django",
+  "base_sha": "ac010061fd532a4f855c49298bc5096a9e0adcab",
+  "head_sha": "5dfb6586f7be213d68d9f82510028660cfaed916",
+  "title": "Refs #35303 -- Improved use of async methods in RemoteUserMiddleware.",
+  "body": "Co-authored-by: Arfey <Arfey17.mg@gmail.com>",
+  "language": "python",
+  "head_date": "2026-05-01",
+  "stats": {
+    "files": 1,
+    "code_files": 1,
+    "additions": 13,
+    "deletions": 3,
+    "code_additions": 13,
+    "code_deletions": 3
+  },
+  "evidence": null,
+  "defects": [],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "status": "auto",
+    "matched_to": "django-78fac1b0",
+    "survival_checked_at": "2f3b1ef1235c500019a1dc6de44cc15b1389fd53"
+  },
+  "schema": 1
+}

@@ -1,0 +1,65 @@
+{
+  "id": "django-8096b525",
+  "kind": "defect",
+  "repo": "https://github.com/django/django",
+  "base_sha": "21c51c2623a966ba1ad8fd10e36bc8bbec93b70e",
+  "head_sha": "8096b5251090bf7539c59956e398b027c7525529",
+  "title": "Fixed #37085 -- Added support for object-based form media stylesheet assets.",
+  "body": "Thank you James Walls and James Bligh for reviews.\n\nCo-authored-by: Johannes Maron <johannes@maron.family>",
+  "language": "python",
+  "head_date": "2026-05-07",
+  "stats": {
+    "files": 4,
+    "code_files": 1,
+    "additions": 98,
+    "deletions": 32,
+    "code_additions": 9,
+    "code_deletions": 6
+  },
+  "evidence": {
+    "fix_sha": "99d56e5cf15839995f62f24294584f1e2976b1ea",
+    "fix_subject": "Fixed #37262 -- Restored rendering of html-safe strings in form media.",
+    "fix_date": "2026-08-14",
+    "quote": "Regression in 8096b5251090bf7539c59956e398b027c7525529.",
+    "pattern": "regression-in-sha",
+    "ticket": "https://code.djangoproject.com/ticket/37262",
+    "days_to_fix": 98
+  },
+  "defects": [
+    {
+      "id": "d1",
+      "summary": "Fixed #37262 -- Restored rendering of html-safe strings in form media.",
+      "severity": "medium",
+      "category": "uncurated",
+      "locations": [
+        {
+          "path": "django/forms/widgets.py",
+          "start": 27,
+          "end": 27
+        },
+        {
+          "path": "django/forms/widgets.py",
+          "start": 127,
+          "end": 133
+        },
+        {
+          "path": "django/forms/widgets.py",
+          "start": 201,
+          "end": 201
+        }
+      ],
+      "anchor": "shared-file",
+      "rubric": {
+        "must": [],
+        "min_groups": null
+      },
+      "probes": []
+    }
+  ],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "status": "pending",
+    "reason": "The lines the fix changed (Media._normalize_js/_normalize_css) were not written by the blamed commit; the defect cannot be shown from this diff alone. Attribution by the maintainers is to the feature, not this change."
+  },
+  "schema": 1
+}

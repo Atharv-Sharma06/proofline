@@ -1,0 +1,28 @@
+{
+  "id": "django-cc0f6c4f",
+  "kind": "control",
+  "repo": "https://github.com/django/django",
+  "base_sha": "1c34b8716afde049f95ad1c72c2f8e148f826662",
+  "head_sha": "cc0f6c4f74cc278fdab79b269401127f2d869334",
+  "title": "Fixed #36714 -- Fixed context sharing among async signal handlers.",
+  "body": "",
+  "language": "python",
+  "head_date": "2025-12-29",
+  "stats": {
+    "files": 2,
+    "code_files": 1,
+    "additions": 273,
+    "deletions": 20,
+    "code_additions": 37,
+    "code_deletions": 20
+  },
+  "evidence": null,
+  "defects": [],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "status": "auto",
+    "matched_to": "django-4cecf303",
+    "survival_checked_at": "2f3b1ef1235c500019a1dc6de44cc15b1389fd53"
+  },
+  "schema": 1
+}

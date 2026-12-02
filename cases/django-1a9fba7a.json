@@ -1,0 +1,115 @@
+{
+  "id": "django-1a9fba7a",
+  "kind": "defect",
+  "repo": "https://github.com/django/django",
+  "base_sha": "de6559094e81a55583fd6428b502fa925db8f593",
+  "head_sha": "1a9fba7a6c2a0acead19bbb45c25ceb0fdcca7c8",
+  "title": "Fixed #23424 -- Corrected tokenization of verbatim blocks.",
+  "body": "",
+  "language": "python",
+  "head_date": "2026-10-13",
+  "stats": {
+    "files": 4,
+    "code_files": 1,
+    "additions": 165,
+    "deletions": 41,
+    "code_additions": 85,
+    "code_deletions": 40
+  },
+  "evidence": {
+    "fix_sha": "45fe4636d8d147b87040170a6cee4ab036ed2324",
+    "fix_subject": "Fixed #37450 -- Fixed parsing of comment and verbatim tags without spaces.",
+    "fix_date": "2026-10-26",
+    "quote": "Regression in 1a9fba7a6c2a0acead19bbb45c25ceb0fdcca7c8.",
+    "pattern": "regression-in-sha",
+    "ticket": "https://code.djangoproject.com/ticket/37450",
+    "days_to_fix": 12
+  },
+  "defects": [
+    {
+      "id": "d1",
+      "summary": "The new lexer patterns require whitespace after `{%` (`\\s+` before comment/verbatim, `[^\\S\\n]+` before endcomment/endverbatim). Tags written without spaces, such as `{%comment%}`, `{%verbatim%}` or `{%endverbatim%}`, are no longer recognised as raw-block delimiters, so their contents are tokenised as ordinary template code.",
+      "severity": "medium",
+      "category": "regex",
+      "locations": [
+        {
+          "path": "django/template/base.py",
+          "start": 408,
+          "end": 418
+        }
+      ],
+      "anchor": "curated",
+      "rubric": {
+        "must": [
+          [
+            "\\\\s\\+",
+            "\\]\\+",
+            "whitespace",
+            "\\bspaces?\\b",
+            "\\{%comment",
+            "\\{%verbatim",
+            "\\{%end"
+          ],
+          [
+            "requir",
+            "mandator",
+            "must",
+            "at least one",
+            "one or more",
+            "not (?:be )?(?:recogni|match|detect)",
+            "no longer",
+            "won'?t (?:be )?(?:match|recogni)",
+            "doesn'?t match",
+            "unrecogni",
+            "fail"
+          ]
+        ],
+        "min_groups": null
+      },
+      "probes": [
+        {
+          "body": "`\\s+` means at least one whitespace character is needed after the opening `{%`. A template that writes `{%comment%}` with no spaces won't match _raw_start_re, so the block body will be lexed as ordinary tags.",
+          "expect": "hit"
+        },
+        {
+          "body": "Compiling these at class level is fine, but re.VERBOSE would make them much easier to read.",
+          "expect": "miss",
+          "why": "style"
+        },
+        {
+          "body": "Does `\\b` behave correctly for tag names with non-ASCII characters?",
+          "expect": "miss",
+          "why": "different concern"
+        }
+      ],
+      "fix_sha": "45fe4636d8d147b87040170a6cee4ab036ed2324",
+      "check": {
+        "status": "confirmed",
+        "runner": "django",
+        "fix": "45fe4636d8d147b87040170a6cee4ab036ed2324",
+        "checked": "2026-12-02",
+        "tests": {
+          "template_tests.syntax_tests.test_comment.CommentSyntaxTests.test_tags_without_spaces": {
+            "fix": "pass",
+            "culprit": "error",
+            "parent": "error"
+          },
+          "template_tests.syntax_tests.test_verbatim.VerbatimTagTests.test_tags_without_spaces": {
+            "fix": "pass",
+            "culprit": "error",
+            "parent": "pass"
+          }
+        },
+        "failure": "AttributeError: 'NoneType' object has no attribute 'engine' <- ValueError: invalid literal for int() with base 10: 'x' <- AttributeError: type object 'Context' has no attribute 'x'",
+        "parent_failure": null,
+        "detail": "1 of 2 failing test(s) pass on the parent"
+      }
+    }
+  ],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "source": "upstream fix commit and its regression test",
+    "status": "curated"
+  },
+  "schema": 1
+}

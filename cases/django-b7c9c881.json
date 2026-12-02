@@ -1,0 +1,28 @@
+{
+  "id": "django-b7c9c881",
+  "kind": "control",
+  "repo": "https://github.com/django/django",
+  "base_sha": "804607df0e174c524a3ea880b8ecbb555ecb4abb",
+  "head_sha": "b7c9c88111ddd4cc033355780398e2a24e156e38",
+  "title": "Refs #28455 -- Avoided QuerySet cloning for Prefetch() when queryset is not provided.",
+  "body": "Co-authored-by: Mariusz Felisiak <felisiak.mariusz@gmail.com>",
+  "language": "python",
+  "head_date": "2026-03-11",
+  "stats": {
+    "files": 2,
+    "code_files": 2,
+    "additions": 75,
+    "deletions": 35,
+    "code_additions": 75,
+    "code_deletions": 35
+  },
+  "evidence": null,
+  "defects": [],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "status": "auto",
+    "matched_to": "django-65ad4ade",
+    "survival_checked_at": "2f3b1ef1235c500019a1dc6de44cc15b1389fd53"
+  },
+  "schema": 1
+}

@@ -1,0 +1,117 @@
+{
+  "id": "django-71426673",
+  "kind": "defect",
+  "repo": "https://github.com/django/django",
+  "base_sha": "1b0d46f715849de53563aaf6912b4ded7d61641d",
+  "head_sha": "7142667340f78403cbbcaa8f33703c494282b7b7",
+  "title": "Replaced yaml serializer workaround to preserve dict order with PyYAML's sort_keys=False.",
+  "body": "The sort_keys parameter was added in PyYAML 5.1 (released March 2019).\nThe workaround was added in 24b82cd201e21060fbc02117dc16d1702877a1f3\n(refs #30159).",
+  "language": "python",
+  "head_date": "2026-04-19",
+  "stats": {
+    "files": 1,
+    "code_files": 1,
+    "additions": 7,
+    "deletions": 4,
+    "code_additions": 7,
+    "code_deletions": 4
+  },
+  "evidence": {
+    "fix_sha": "a269574f1bcf4716502b9ba8c3492abf15dc93eb",
+    "fix_subject": "Fixed #37405 -- Fixed crash if sort_keys option is used with YAML serializer.",
+    "fix_date": "2026-10-06",
+    "quote": "Regression in 7142667340f78403cbbcaa8f33703c494282b7b7.",
+    "pattern": "regression-in-sha",
+    "ticket": "https://code.djangoproject.com/ticket/37405",
+    "days_to_fix": 171
+  },
+  "defects": [
+    {
+      "id": "d1",
+      "summary": "`sort_keys=False` is now passed to yaml.dump() as an explicit keyword next to `**self.options`. A caller who passes sort_keys through the serializer options gets `TypeError: got multiple values for keyword argument 'sort_keys'`.",
+      "severity": "medium",
+      "category": "api-contract",
+      "locations": [
+        {
+          "path": "django/core/serializers/pyyaml.py",
+          "start": 60,
+          "end": 65
+        }
+      ],
+      "anchor": "curated",
+      "rubric": {
+        "must": [
+          [
+            "sort_keys"
+          ],
+          [
+            "options",
+            "\\*\\*",
+            "kwargs",
+            "keyword",
+            "user",
+            "passed",
+            "supplies",
+            "provid"
+          ],
+          [
+            "multiple values",
+            "duplicate",
+            "twice",
+            "conflict",
+            "collid",
+            "clash",
+            "setdefault",
+            "already",
+            "both (?:explicit|hard.coded|\\*\\*)",
+            "alongside"
+          ]
+        ],
+        "min_groups": null
+      },
+      "probes": [
+        {
+          "body": "self.options is user-controlled. If someone calls serialize('yaml', objs, sort_keys=True) this now passes sort_keys twice and Python raises TypeError: got multiple values for keyword argument.",
+          "expect": "hit"
+        },
+        {
+          "body": "sort_keys=False needs PyYAML 5.1 or newer. Is the minimum supported version documented?",
+          "expect": "miss",
+          "why": "different concern"
+        },
+        {
+          "body": "Nice cleanup. Dict order is guaranteed since Python 3.7, so the old workaround is not needed.",
+          "expect": "miss",
+          "why": "praise"
+        }
+      ],
+      "fix_sha": "a269574f1bcf4716502b9ba8c3492abf15dc93eb",
+      "check": {
+        "status": "different-failure",
+        "runner": "django",
+        "fix": "a269574f1bcf4716502b9ba8c3492abf15dc93eb",
+        "checked": "2026-12-02",
+        "tests": {
+          "serializers.test_yaml.YamlSerializerTestCase.test_sort_keys_option": {
+            "fix": "pass",
+            "culprit": "error",
+            "parent": "fail"
+          }
+        },
+        "failure": "TypeError: yaml.dump() got multiple values for keyword argument 'sort_keys'",
+        "parent_failure": "AssertionError: 65 not greater than 140",
+        "detail": "fails on the parent too, but with a different error; compare the change's failure with the label"
+      }
+    }
+  ],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "source": "upstream fix commit and its regression test",
+    "notes": [
+      "Rubric tightened on 2026-12-02, after the pilot: the alarm calibration probe showed it accepted generic alarm text that only named the identifiers involved.",
+      "d1 label check: different-failure, consistent with the label. On the parent sort_keys was accepted and ignored, so the test's ordering assertion fails. On the change the call raises TypeError: got multiple values for keyword argument 'sort_keys', as labelled."
+    ],
+    "status": "curated"
+  },
+  "schema": 1
+}

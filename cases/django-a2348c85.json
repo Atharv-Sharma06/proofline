@@ -1,0 +1,120 @@
+{
+  "id": "django-a2348c85",
+  "kind": "defect",
+  "repo": "https://github.com/django/django",
+  "base_sha": "8c2d3dca633629effad17ccc98730234f740d03f",
+  "head_sha": "a2348c85fc6c20087935c74cd99340dd4ef2dcdc",
+  "title": "Fixed #37139 -- Fixed inlines crash on parent models with db_default on primary key.",
+  "body": "",
+  "language": "python",
+  "head_date": "2026-06-05",
+  "stats": {
+    "files": 7,
+    "code_files": 1,
+    "additions": 61,
+    "deletions": 5,
+    "code_additions": 10,
+    "code_deletions": 2
+  },
+  "evidence": {
+    "fix_sha": "9465349120ef8a0b0689e12bcbfd05f3d173ebdf",
+    "fix_subject": "Fixed #37238 -- Prevented fallback to python default for a pk with a db_default.",
+    "fix_date": "2026-07-31",
+    "quote": "Regression in a2348c85fc6c20087935c74cd99340dd4ef2dcdc.",
+    "pattern": "regression-in-sha",
+    "ticket": "https://code.djangoproject.com/ticket/37238",
+    "days_to_fix": 55
+  },
+  "defects": [
+    {
+      "id": "d1",
+      "summary": "_is_pk_set() now reports a primary key holding a DatabaseDefault as not set, and its other callers were not adjusted. Model._save_table() uses `not self._is_pk_set()` to decide whether to ask the field for a Python-side value through get_pk_value_on_save(), so a primary key that has both a default and a db_default is now overwritten with the Python default instead of being left to the database.",
+      "severity": "high",
+      "category": "helper-semantics",
+      "locations": [
+        {
+          "path": "django/db/models/base.py",
+          "start": 710,
+          "end": 723
+        }
+      ],
+      "anchor": "curated",
+      "rubric": {
+        "must": [
+          [
+            "_is_pk_set",
+            "caller",
+            "call sites?",
+            "other (?:use|place|user)s?",
+            "elsewhere",
+            "_save_table",
+            "get_pk_value_on_save",
+            "save\\(\\)"
+          ],
+          [
+            "db_default",
+            "DatabaseDefault",
+            "database default"
+          ],
+          [
+            "python default",
+            "python.side",
+            "get_pk_value_on_save",
+            "default=",
+            "overwrit",
+            "overrid",
+            "replac",
+            "fall ?back",
+            "instead of",
+            "wrong (?:pk|value|default)",
+            "other callers",
+            "all callers",
+            "every caller",
+            "existing callers",
+            "call sites"
+          ]
+        ],
+        "min_groups": null
+      },
+      "probes": [
+        {
+          "body": "Changing _is_pk_set to return False for DatabaseDefault affects every existing caller, not only the inline formset path. In save(), `if not self._is_pk_set(meta)` leads to get_pk_value_on_save(), so a pk declared with both default= and db_default= will now get the Python default rather than letting the database default apply.",
+          "expect": "hit"
+        },
+        {
+          "body": "The nested _is_set helper is misnamed: it returns True when the value is NOT set.",
+          "expect": "miss",
+          "why": "a fair naming remark on the same lines, not the defect"
+        },
+        {
+          "body": "isinstance(pk_val, tuple) covers composite keys, but what about lists?",
+          "expect": "miss",
+          "why": "question"
+        }
+      ],
+      "fix_sha": "9465349120ef8a0b0689e12bcbfd05f3d173ebdf",
+      "check": {
+        "status": "confirmed",
+        "runner": "django",
+        "fix": "9465349120ef8a0b0689e12bcbfd05f3d173ebdf",
+        "checked": "2026-12-02",
+        "tests": {
+          "field_defaults.tests.DefaultTests.test_primary_key_assigned_db_default_expression": {
+            "fix": "pass",
+            "culprit": "fail",
+            "parent": "pass"
+          }
+        },
+        "failure": "AssertionError: 'tr' == 'tr'",
+        "parent_failure": null,
+        "detail": "1 of 1 failing test(s) pass on the parent"
+      }
+    }
+  ],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "source": "upstream fix commit and its regression test",
+    "status": "curated"
+  },
+  "schema": 1
+}

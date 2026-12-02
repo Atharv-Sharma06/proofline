@@ -1,0 +1,28 @@
+{
+  "id": "django-3b161e60",
+  "kind": "control",
+  "repo": "https://github.com/django/django",
+  "base_sha": "123fa3a3f38abdb73055acc9a2cbbe3537f9323a",
+  "head_sha": "3b161e60964aff99eddcd2627a486d81c1836b3a",
+  "title": "Fixed #37016 -- Avoided propagating invalid arguments from When() to Q().",
+  "body": "",
+  "language": "python",
+  "head_date": "2026-04-03",
+  "stats": {
+    "files": 4,
+    "code_files": 3,
+    "additions": 12,
+    "deletions": 4,
+    "code_additions": 7,
+    "code_deletions": 4
+  },
+  "evidence": null,
+  "defects": [],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "status": "auto",
+    "matched_to": "django-71426673",
+    "survival_checked_at": "2f3b1ef1235c500019a1dc6de44cc15b1389fd53"
+  },
+  "schema": 1
+}

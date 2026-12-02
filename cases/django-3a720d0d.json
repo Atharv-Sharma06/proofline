@@ -1,0 +1,28 @@
+{
+  "id": "django-3a720d0d",
+  "kind": "control",
+  "repo": "https://github.com/django/django",
+  "base_sha": "6ca2bbe2efce21010eff48f1f36a3f621d698ed8",
+  "head_sha": "3a720d0d8bf2529253b98968f10ca73daf6d693c",
+  "title": "Fixed CVE-2026-53878 -- Prevented newlines from being accepted in DomainNameValidator.",
+  "body": "Thanks Bence Nagy for the report, and Jake Howard for reviews.",
+  "language": "python",
+  "head_date": "2026-07-06",
+  "stats": {
+    "files": 4,
+    "code_files": 1,
+    "additions": 46,
+    "deletions": 14,
+    "code_additions": 14,
+    "code_deletions": 14
+  },
+  "evidence": null,
+  "defects": [],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "status": "auto",
+    "matched_to": "django-821619aa",
+    "survival_checked_at": "2f3b1ef1235c500019a1dc6de44cc15b1389fd53"
+  },
+  "schema": 1
+}

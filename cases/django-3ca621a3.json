@@ -1,0 +1,28 @@
+{
+  "id": "django-3ca621a3",
+  "kind": "control",
+  "repo": "https://github.com/django/django",
+  "base_sha": "4ea7648df5f970593e3cbe222a19fb624fa7208c",
+  "head_sha": "3ca621a38642bfd8fc2bfd308f489cc2d9e76fb0",
+  "title": "Fixed #36458 -- Trapped focus in the admin calendar and clock widgets.",
+  "body": "",
+  "language": "javascript",
+  "head_date": "2026-05-20",
+  "stats": {
+    "files": 5,
+    "code_files": 1,
+    "additions": 106,
+    "deletions": 63,
+    "code_additions": 72,
+    "code_deletions": 42
+  },
+  "evidence": null,
+  "defects": [],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "status": "auto",
+    "matched_to": "django-0804aed3",
+    "survival_checked_at": "2f3b1ef1235c500019a1dc6de44cc15b1389fd53"
+  },
+  "schema": 1
+}

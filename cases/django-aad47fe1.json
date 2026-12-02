@@ -1,0 +1,28 @@
+{
+  "id": "django-aad47fe1",
+  "kind": "control",
+  "repo": "https://github.com/django/django",
+  "base_sha": "7142667340f78403cbbcaa8f33703c494282b7b7",
+  "head_sha": "aad47fe1bfc789f4b0ad0dc6373c945663e91f93",
+  "title": "Refs #36986 -- Replaced yaml's Serializer._value_from_field() time handling with a representer.",
+  "body": "",
+  "language": "python",
+  "head_date": "2026-04-19",
+  "stats": {
+    "files": 1,
+    "code_files": 1,
+    "additions": 10,
+    "deletions": 13,
+    "code_additions": 10,
+    "code_deletions": 13
+  },
+  "evidence": null,
+  "defects": [],
+  "license": "BSD-3-Clause",
+  "curation": {
+    "status": "auto",
+    "matched_to": "django-a2348c85",
+    "survival_checked_at": "2f3b1ef1235c500019a1dc6de44cc15b1389fd53"
+  },
+  "schema": 1
+}
